@@ -10,7 +10,7 @@ Type `/sketch` and a one-line brief. Claude plans the screens, data and a cast o
 /sketch an expense approval tool for small finance teams
 ```
 
-**Website and live component library:** https://dobrinov.github.io/wireframe/
+**Website:** https://dobrinov.github.io/tools/wireframe/ · **Live component library:** https://dobrinov.github.io/wireframe/library/
 
 ## What's inside
 

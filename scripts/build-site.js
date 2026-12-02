@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Builds the marketing site into _site/: the landing page from site/ plus the live
-// component library from lib/ (static: no wf server, so the store starts empty).
+// Builds the site into _site/: a redirect from the old landing page to
+// https://dobrinov.github.io/tools/wireframe/ (site/), plus the live component library from lib/ (static: no wf server, so the store starts empty).
 // Zero dependencies. Usage: node scripts/build-site.js [outDir]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,6 @@ for (const f of ['wf.css', 'wf.js', 'library-data.js']) fs.copyFileSync(path.joi
 let lib = fs.readFileSync(path.join(root, 'lib', 'library.html'), 'utf8');
 lib = lib.replaceAll('/_wf/', '../wf/');
 lib = lib.replace('<link rel="stylesheet"', '<script>window.wfStatic = true;</script>\n<link rel="stylesheet"');
-lib = lib.replace('href="https://dobrinov.github.io/wireframe/"', 'href="../"');
 lib = lib.replace('</title>', `</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wireframe">
@@ -33,7 +32,7 @@ lib = lib.replace('</title>', `</title>
 <meta name="twitter:image" content="${SITE}og.png">
 <link rel="canonical" href="${SITE}library/">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">`);
-if (!lib.includes('window.wfStatic') || !lib.includes('href="../"') || !lib.includes('og:image')) throw new Error('library.html changed shape; update scripts/build-site.js');
+if (!lib.includes('window.wfStatic') || !lib.includes('og:image')) throw new Error('library.html changed shape; update scripts/build-site.js');
 fs.mkdirSync(path.join(out, 'library'), { recursive: true });
 fs.writeFileSync(path.join(out, 'library', 'index.html'), lib);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
