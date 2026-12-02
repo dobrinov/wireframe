@@ -58,7 +58,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 /* ---- Wireframe harness: copied from lib/harness.js (the real tool is the source of truth) ---- */
 .wh{font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1C1C1A;text-align:left;white-space:normal;cursor:auto}
 .wh *,.wh-barwrap *{box-sizing:border-box}
-.wh-barwrap{position:absolute;right:16px;bottom:16px;z-index:13;max-width:calc(100% - 24px)}
+.wh-barwrap{position:absolute;right:16px;bottom:16px;z-index:13;max-width:calc(100% - 24px);transition:opacity .3s,visibility .3s}
+.wh-barwrap.off{opacity:0;visibility:hidden;pointer-events:none}
 .wh-bar{display:flex;align-items:center;gap:4px;background:#1C1C1A;color:#fff;border-radius:26px;padding:5px;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap;overflow:hidden}
 .wh-bar .grip{display:inline-flex;align-items:center;gap:2px;padding:0 6px 0 2px;color:#fff;cursor:grab}
 .wh-bar .grip .dots{color:rgba(255,255,255,.5)}
@@ -548,7 +549,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
             </sc-if>
 
             <!-- Harness toolbar + user switcher + more menu (harness.js renderBar() / openUsers() / moreMenu()) -->
-            <div class="wh-barwrap">
+            <div class="{{ barwrapCls }}">
               <sc-if value="{{ switcher }}" hint-placeholder-val="{{ false }}">
                 <div class="wh wh-umenu" role="menu" aria-label="Sign in as" onWheel="{{ stop }}">
                   <span class="caret"></span>
@@ -1169,6 +1170,7 @@ class Component extends DCLogic {
       onWheel: this.onWheel, onKey: this.onKey, onTouchStart: this.onTouchStart, onTouchEnd: this.onTouchEnd,
 
       stepNo: pad2(step), stepNav: S.nav, stepTitle: S.title || '', stepBody: S.body || '',
+      barwrapCls: 'wh-barwrap' + (intro ? ' off' : ''),
       productStyle: 'flex:1;min-width:0;display:flex;' + (intro ? 'opacity:.28;filter:blur(1.5px) saturate(.8);transform:scale(1.015);' : 'opacity:1;filter:none;transform:none;'),
       heroStyle: 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;box-sizing:border-box;z-index:30;' + (intro ? 'opacity:1;transform:none;' : 'opacity:0;transform:translateY(-90px);pointer-events:none;'),
       briefStyle: slide(brief, 'background:#F7F6F2;'),
