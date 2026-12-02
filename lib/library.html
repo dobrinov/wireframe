@@ -34,18 +34,18 @@
   .wf-x-lib-cat:hover { background: #EFEDE6; }
   .wf-x-lib-cat[aria-pressed="true"] { background: #1C1C1A; color: #FFFFFF; font-weight: 600; }
   .wf-x-lib-cat span { font: 12px 'JetBrains Mono', monospace; opacity: .75; }
-  .wf-x-lib-cat:focus-visible, .wf-x-lib-det:focus-visible, .wf-x-lib-close:focus-visible, .wf-x-lib-copy:focus-visible { outline: 2px solid #2B59C3; outline-offset: 2px; }
+  .wf-x-lib-cat:focus-visible, .wf-x-lib-det:focus-visible, .wf-x-lib-close:focus-visible, .wf-x-lib-copy:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
   .wf-x-lib-rules { margin-top: 18px; padding: 14px 12px; border-top: 1px solid #D6D4CC; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #3A3A36; line-height: 1.5; }
   .wf-x-lib-rules b { color: #1C1C1A; }
-  .wf-x-lib-hxkey { display: inline-block; width: 10px; height: 10px; border: 1.5px dashed #2B59C3; vertical-align: -1px; }
+  .wf-x-lib-hxkey { display: inline-block; width: 10px; height: 10px; border: 1.5px dashed #0F766E; vertical-align: -1px; }
 
   .wf-x-lib-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
   h2.wf-x-lib-sec { font: 600 22px 'Space Grotesk', Inter, sans-serif; margin: 8px 0 0; scroll-margin-top: 90px; }
   .wf-x-lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
   .wf-x-lib-card { background: #FFFFFF; border: 1px solid #D6D4CC; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
   .wf-x-lib-card.on { border: 2px solid #1C1C1A; box-shadow: 5px 5px 0 #1C1C1A; }
-  .wf-x-lib-card.hx { border: 1.5px dashed #2B59C3; }
-  .wf-x-lib-card.hx.on { border-style: solid; border-color: #2B59C3; box-shadow: 5px 5px 0 #2B59C3; }
+  .wf-x-lib-card.hx { border: 1.5px dashed #0F766E; }
+  .wf-x-lib-card.hx.on { border-style: solid; border-color: #0F766E; box-shadow: 5px 5px 0 #0F766E; }
   .wf-x-lib-cf { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; margin-top: auto; }
   .wf-x-lib-cf b { display: block; font-size: 14px; }
   .wf-x-lib-cf .t { font: 11.5px 'JetBrains Mono', monospace; color: #55554F; display: block; overflow-wrap: anywhere; }
@@ -79,7 +79,7 @@
 
   /* Details panel */
   .wf-x-lib-aside { flex: none; width: 400px; position: sticky; top: 89px; max-height: calc(100vh - 113px); overflow: auto; background: #FFFFFF; border: 1.5px solid #1C1C1A; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
-  .wf-x-lib-aside.hx { border-color: #2B59C3; }
+  .wf-x-lib-aside.hx { border-color: #0F766E; }
   .wf-x-lib-aside h2, .wf .wf-x-lib-aside h2 { margin: 0; font: 700 26px/1.1 'Space Grotesk', Inter, sans-serif; }
   .wf-x-lib-tag { font: 13px 'JetBrains Mono', monospace; background: #EFEDE6; border-radius: 4px; padding: 3px 8px; align-self: flex-start; overflow-wrap: anywhere; }
   p.wf-x-lib-desc { margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A36; }
@@ -97,7 +97,7 @@
   .wf-x-lib-copy:hover { border-color: #A8A69E; }
   .wf-x-lib-states { background: #F7F6F2; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #3A3A36; display: flex; flex-direction: column; gap: 4px; }
   .wf-x-lib-states b { color: #1C1C1A; }
-  .wf-x-lib-hxnote { border: 1.5px dashed #2B59C3; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #1E3F8A; background: #EAF0FB; }
+  .wf-x-lib-hxnote { border: 1.5px dashed #0F766E; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #115E59; background: #E6F6F4; }
   .wf-x-lib-close { all: unset; cursor: pointer; display: none; align-self: flex-end; font-size: 13px; border: 1.5px solid #1C1C1A; border-radius: 6px; padding: 4px 10px; }
   .wf-x-lib-scrim { display: none; }
 
@@ -142,7 +142,7 @@
     <div class="wf-x-lib-rules">
       <b>Style rules</b>
       <span>Greyscale only. Ink fill = selected, dashed = problem, soft line = disabled.</span>
-      <span><span class="wf-x-lib-hxkey"></span> Blue dashed = the prototype overlay, never part of a design.</span>
+      <span><span class="wf-x-lib-hxkey"></span> Teal dashed = the prototype overlay, never part of a design.</span>
     </div>
   </nav>
 

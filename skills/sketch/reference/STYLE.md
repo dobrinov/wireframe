@@ -4,7 +4,7 @@ Every wireframe uses only these rules and the tokens in `/_wf/wf.css`. Follow th
 
 ## Principles
 1. **Structure, not style.** Show what is there and how it behaves. No brand, imagery or decoration.
-2. **Greyscale only.** Colour belongs to the harness: blue for the agent, orange for comments. A design that uses colour reads as feedback. A theme may tint the greys (see Themes), never add a colour.
+2. **Greyscale only.** Colour belongs to the harness: teal for the agent, indigo for comments. A design that uses colour reads as feedback. A theme may tint the greys (see Themes), never add a colour.
 3. **States without colour.** Fill, stroke weight, dashes and a text mark carry meaning. Nothing relies on red or green.
 4. **One stroke language.** Three line weights, five radii, one flat offset shadow. Never blur, gradients or glow.
 

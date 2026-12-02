@@ -4,6 +4,13 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.5.6 · 2026-12-02
+
+- **Comments are indigo, the agent is teal.** Pins, highlights and comment cards now match the indigo tool layer, and the agent's colour moved from blue to teal so the two never look alike.
+- **A slimmer toolbar.** Browse, Comment, Threads, agent status and Theme are icons; hover or tab to one to see its name and shortcut.
+- **Threads open as a popover** above the Threads button, which stays highlighted while it's open. Click it again, press T or Esc, or click outside to close.
+- The outline around your name in the toolbar only shows on hover.
+
 ## 0.5.5 · 2026-12-02
 
 - The toolbar shows the new logo’s coloured blocks on their own, without the dark tile, so the mark sits cleanly on the indigo bar.

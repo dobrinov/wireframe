@@ -1,9 +1,9 @@
-/* Wireframe marketing site. Same palette as the kit: greyscale, blue = agent, orange = comments. */
+/* Wireframe marketing site. Same palette as the kit: greyscale, teal = agent, indigo = comments. */
 :root {
   --ink: #1C1C1A; --ink2: #3A3A36; --muted: #55554F; --line: #8A887F; --soft: #C9C7BF; --div: #D6D4CC;
   --fill: #EFEDE6; --paper: #F7F6F2; --white: #FFFFFF;
-  --agent: #2B59C3; --agent-soft: #EAF0FB; --agent-ink: #1E3F8A; --agent-light: #8FB0F5;
-  --cmt: #C2410C; --cmt-light: #F0A47A; --ok: #9BD3A4;
+  --agent: #0F766E; --agent-soft: #E6F6F4; --agent-ink: #115E59; --agent-light: #5EEAD4;
+  --cmt: #5850EC; --cmt-light: #A5B4FC; --ok: #9BD3A4;
   --display: 'Space Grotesk', Inter, system-ui, sans-serif;
   --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;

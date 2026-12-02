@@ -97,4 +97,4 @@ node bin/wf.js library --open        # component gallery
 ## Design decisions
 - **Lightweight by design.** Prototypes are plain HTML files with `<wf-*>` tags. There is no bundler, framework or npm install. The helper is one Node script with no dependencies, and it binds only to localhost.
 - **Data per user.** Each seeded user has their own copy of the data in the browser (localStorage). It resets automatically when the agent edits the seed files, so create, edit and delete really work.
-- **Colour is feedback.** Wireframes are greyscale. Blue means agent and orange means comments, so feedback never blends into the design.
+- **Colour is feedback.** Wireframes are greyscale. Teal means agent and indigo means comments, so feedback never blends into the design.

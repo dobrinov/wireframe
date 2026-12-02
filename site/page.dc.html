@@ -16,7 +16,7 @@ a{color:#1C1C1A}a:hover{color:#3A3A36}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .root{height:100vh;height:100dvh}
 .root:focus{outline:none}
-:focus-visible{outline:2px solid #2B59C3;outline-offset:2px}
+:focus-visible{outline:2px solid #0F766E;outline-offset:2px}
 .fade{transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .55s ease}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;border:1.5px solid #1C1C1A;background:#fff;color:#1C1C1A;text-decoration:none;white-space:nowrap}
 .btn:hover{background:#EFEDE6;color:#1C1C1A}
@@ -50,9 +50,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .seatrow{display:grid;grid-template-columns:22px repeat(3,34px) 22px repeat(3,34px);gap:6px;align-items:center;position:relative;padding:3px 6px;border-radius:8px}
 .seat{width:34px;height:34px;border-radius:7px 7px 4px 4px;font:600 11px Inter,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box}
 .seat:disabled{cursor:default}
-.rowhit{position:absolute;inset:0;border:0;background:transparent;border-radius:8px;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='%23C2410C' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M4 4h16v12H9l-5 4z'/%3E%3C/svg%3E") 4 22,pointer}
-.rowhit:hover,.rowhit.held{border:2px dashed #C2410C;border-radius:4px;background:rgba(194,65,12,.06);inset:-2px}
-.rowhit:hover::after,.rowhit.held::after{content:"div.seat-row";position:absolute;top:-20px;left:-2px;background:#C2410C;color:#fff;font:10px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.rowhit{position:absolute;inset:0;border:0;background:transparent;border-radius:8px;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='%235850EC' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M4 4h16v12H9l-5 4z'/%3E%3C/svg%3E") 4 22,pointer}
+.rowhit:hover,.rowhit.held{border:2px dashed #5850EC;border-radius:4px;background:rgba(88,80,236,.06);inset:-2px}
+.rowhit:hover::after,.rowhit.held::after{content:"div.seat-row";position:absolute;top:-20px;left:-2px;background:#5850EC;color:#fff;font:10px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;white-space:nowrap}
 .hl{outline:3px solid #F5C518;outline-offset:-3px;animation:hlp 1.8s ease-out infinite}
 @keyframes hlp{0%{box-shadow:inset 0 0 0 0 rgba(245,197,24,.55)}70%{box-shadow:inset 0 0 0 14px rgba(245,197,24,0)}100%{box-shadow:inset 0 0 0 0 rgba(245,197,24,0)}}
 /* ---- Wireframe harness: copied from lib/harness.js (the real tool is the source of truth) ---- */
@@ -61,67 +61,72 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wh-barwrap{position:absolute;right:16px;bottom:16px;z-index:13;max-width:calc(100% - 24px);transition:opacity .3s,visibility .3s}
 .uchip{border:1px solid #6B6A64;background:transparent;color:#F7F6F2;border-radius:999px;padding:2px 9px;font:600 12px "JetBrains Mono",monospace}.uchip:hover{border-color:#F7F6F2}.uchip.on{background:#F7F6F2;color:#1C1C1A;border-color:#F7F6F2}
 .wh-barwrap.off{opacity:0;visibility:hidden;pointer-events:none}
-.wh-bar{display:flex;align-items:center;gap:4px;background:#1B1F4B;border:1px solid #5A62A8;color:#fff;border-radius:26px;padding:5px;box-shadow:0 6px 20px rgba(6,8,32,.35);white-space:nowrap;overflow:hidden}
+.wh-bar{display:flex;align-items:center;gap:4px;background:#1B1F4B;border:1px solid #5A62A8;color:#fff;border-radius:26px;padding:5px;box-shadow:0 6px 20px rgba(6,8,32,.35);white-space:nowrap}
 .wh-bar .grip{display:inline-flex;align-items:center;gap:2px;padding:0 6px 0 2px;color:#fff;cursor:grab}
 .wh-bar .grip .dots{color:rgba(255,255,255,.5)}
 .wh-bar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:20px;font:500 13px Inter,system-ui,sans-serif;white-space:nowrap;color:#fff}
 .wh-bar button:hover{background:rgba(255,255,255,.12)}
-.wh-bar button:focus-visible{outline:2px solid #8FB0F5;outline-offset:1px}
-.wh-bar button.on{background:#F1F2FF;color:#D9480F}
+.wh-bar button:focus-visible{outline:2px solid #5EEAD4;outline-offset:1px}
+.wh-bar button.on{background:#F1F2FF;color:#5850EC}
 .wh-bar button.on.ink{color:#1B1F4B}
-.wh-bar button.user{padding-left:4px;border:1.5px solid rgba(255,255,255,.35)}
+.wh-bar button.user{padding-left:4px;border:1.5px solid transparent}.wh-bar button.user:hover,.wh-bar button.user:focus-visible{border-color:rgba(255,255,255,.35)}
+.wh-bar .lbl,.wh-bar kbd{display:none}.wh-bar button.agent.busy .lbl{display:inline}
+.wh-bar button.ico{position:relative;width:34px;height:34px;padding:0;justify-content:center;gap:0}
+.wh-bar button.ico .wh-count{position:absolute;top:-3px;right:-5px;font-size:10px;line-height:16px;padding:0 5px}
+.wh-bar button[data-tip]:hover::after,.wh-bar button[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:#232860;color:#F1F2FF;border:1px solid #5A62A8;box-shadow:0 12px 32px rgba(6,8,32,.5);border-radius:6px;padding:5px 9px;font:500 12px Inter,system-ui,sans-serif;white-space:pre;pointer-events:none;z-index:1}
+.wh-bar button.agent[data-tip]::after{white-space:normal;width:max-content;max-width:260px;text-align:center}
 .wh-bar button.user.open{background:#F1F2FF;color:#1B1F4B;border-color:#F1F2FF}
 .wh-bar button.user.open svg{transform:rotate(180deg)}
-.wh-bar .av{width:24px;height:24px;border-radius:50%;background:#4A6FE8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.wh-bar .av{width:24px;height:24px;border-radius:50%;background:#5850EC;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
 .wh-bar .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 2px;flex:none}
 .wh-bar button.agent{font-size:12px;opacity:.92}
-.wh-bar button.agent.busy{background:#4A6FE8;opacity:1}
+.wh-bar button.agent.busy{background:#0F766E;opacity:1}
 .wh-bar button.wx{width:30px;height:30px;padding:0;justify-content:center;background:rgba(255,255,255,.1)}
 .wh-bar kbd{font:10px "JetBrains Mono",monospace;opacity:.6}
 .wh-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
-.wh-dot.listen{background:#9BD3A4}.wh-dot.wait{background:#F0A47A}
-.wh-count{background:#D9480F;color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px}
-.wh-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;background:#D9480F;color:#fff;padding:6px 14px;border-radius:16px;font:500 12px Inter,sans-serif;white-space:nowrap}
-.wh-toast{position:absolute;z-index:15;left:50%;top:52px;transform:translateX(-50%);background:#4A6FE8;color:#fff;padding:10px 14px;border-radius:8px;font:13px/1.45 Inter,sans-serif;max-width:min(520px,92%);white-space:normal}
-.wh-hl{position:absolute;inset:-2px;z-index:4;pointer-events:none;border:2px dashed #D9480F;border-radius:4px;background:rgba(194,65,12,.06)}
-.wh-hl .tag{position:absolute;top:-20px;left:-2px;background:#D9480F;color:#fff;font:10px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;white-space:nowrap}
-.wh-pin{all:unset;position:absolute;z-index:5;width:28px;height:28px;border-radius:50% 50% 50% 0;background:#D9480F;color:#fff;font:700 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.25);transform:translate(-4px,-24px);box-sizing:border-box;cursor:pointer}
-.wh-pin.queued,.wh-pin.working{background:#4A6FE8}
+.wh-dot.listen{background:#9BD3A4}.wh-dot.wait{background:#A5B4FC}
+.wh-count{background:#5850EC;color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px}
+.wh-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;background:#5850EC;color:#fff;padding:6px 14px;border-radius:16px;font:500 12px Inter,sans-serif;white-space:nowrap}
+.wh-toast{position:absolute;z-index:15;left:50%;top:52px;transform:translateX(-50%);background:#0F766E;color:#fff;padding:10px 14px;border-radius:8px;font:13px/1.45 Inter,sans-serif;max-width:min(520px,92%);white-space:normal}
+.wh-hl{position:absolute;inset:-2px;z-index:4;pointer-events:none;border:2px dashed #5850EC;border-radius:4px;background:rgba(88,80,236,.06)}
+.wh-hl .tag{position:absolute;top:-20px;left:-2px;background:#5850EC;color:#fff;font:10px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.wh-pin{all:unset;position:absolute;z-index:5;width:28px;height:28px;border-radius:50% 50% 50% 0;background:#5850EC;color:#fff;font:700 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.25);transform:translate(-4px,-24px);box-sizing:border-box;cursor:pointer}
+.wh-pin.queued,.wh-pin.working{background:#0F766E}
 .wh-pin.working{animation:ring 1.6s ease-out infinite}.wh-pin.working svg{animation:spin 1.4s linear infinite}
 .wh-pin.resolved{background:#232860;color:#A9AFE0;border-color:#5A62A8}
-.wh-pin:focus-visible{outline:2px solid #4A6FE8}
+.wh-pin:focus-visible{outline:2px solid #0F766E}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(74,111,232,.55)}100%{box-shadow:0 0 0 12px rgba(74,111,232,0)}}
-.wh-card{position:absolute;z-index:12;width:380px;background:#232860;border:1px solid #5A62A8;border-radius:12px;box-shadow:0 12px 32px rgba(6,8,32,.5);border-color:#FF7A3D;padding:14px;display:flex;flex-direction:column;gap:10px}
+.wh-card{position:absolute;z-index:12;width:380px;background:#232860;border:1px solid #5A62A8;border-radius:12px;box-shadow:0 12px 32px rgba(6,8,32,.5);border-color:#A5B4FC;padding:14px;display:flex;flex-direction:column;gap:10px}
 .wh-card.thread{border-color:#5A62A8}
 .wh .chips{display:flex;flex-wrap:wrap;gap:6px}
 .wh .chip{background:#2E3474;color:#CDD1F2;border-radius:4px;padding:2px 6px;font:11px "JetBrains Mono",monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wh .chip.as{background:rgba(127,162,255,.16);color:#BFD0FF}
+.wh .chip.as{background:rgba(94,234,212,.16);color:#99F6E4}
 .wh .lbl{font-weight:600;font-size:13px}
 .wh textarea{font:14px/1.45 Inter,system-ui,sans-serif;width:100%;min-height:76px;resize:vertical;border:1.5px solid #5A62A8;border-radius:8px;padding:10px;color:#F1F2FF;background:#1B1F4B;user-select:text;margin:0}
-.wh textarea:focus{outline:none;border:2px solid #D9480F}
-.wh .send{display:flex;align-items:center;gap:10px;background:rgba(127,162,255,.16);border-radius:8px;padding:10px 12px;cursor:pointer}
-.wh .send input{width:18px;height:18px;accent-color:#4A6FE8;margin:0;flex:none}
-.wh .send b{color:#BFD0FF;display:block}.wh .send > span{display:block}.wh .send small{display:block;font-size:12px;color:#CDD1F2}
+.wh textarea:focus{outline:none;border:2px solid #5850EC}
+.wh .send{display:flex;align-items:center;gap:10px;background:rgba(94,234,212,.16);border-radius:8px;padding:10px 12px;cursor:pointer}
+.wh .send input{width:18px;height:18px;accent-color:#0F766E;margin:0;flex:none}
+.wh .send b{color:#99F6E4;display:block}.wh .send > span{display:block}.wh .send small{display:block;font-size:12px;color:#CDD1F2}
 .wh .row{display:flex;align-items:center;gap:8px}.wh .row.between{justify-content:space-between}
 .wh .wbtn{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #5A62A8;border-radius:6px;padding:6px 12px;font:500 13px Inter,system-ui,sans-serif;display:inline-flex;gap:6px;align-items:center;color:#F1F2FF;background:#232860}
-.wh .wbtn.pri{background:#FF7A3D;border-color:#FF7A3D;color:#1B1F4B;font-weight:600}.wh .wbtn.agent{background:#4A6FE8;border-color:#4A6FE8;color:#fff}.wh .wbtn.ghost{border-color:transparent;text-decoration:underline;padding:6px 4px;background:transparent}
-.wh .wbtn:focus-visible,.wh .lnk:focus-visible{outline:2px solid #7FA2FF;outline-offset:2px}
+.wh .wbtn.pri{background:#A5B4FC;border-color:#A5B4FC;color:#1B1F4B;font-weight:600}.wh .wbtn.agent{background:#0F766E;border-color:#0F766E;color:#fff}.wh .wbtn.ghost{border-color:transparent;text-decoration:underline;padding:6px 4px;background:transparent}
+.wh .wbtn:focus-visible,.wh .lnk:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}
 .wh .x{all:unset;cursor:pointer;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.wh .x:hover{background:#2E3474}
 .wh .status{font:11px "JetBrains Mono",monospace;border-radius:4px;padding:1px 6px;background:#2E3474}
-.wh .status.working,.wh .status.queued{background:rgba(127,162,255,.16);color:#BFD0FF}.wh .status.open{background:rgba(255,122,61,.16);color:#FFB58F}
+.wh .status.working,.wh .status.queued{background:rgba(94,234,212,.16);color:#99F6E4}.wh .status.open{background:rgba(165,180,252,.16);color:#C7D2FE}
 .wh .msg{font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .wh .reply{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;background:#2E3474;overflow-wrap:anywhere}
-.wh .reply.agent{background:rgba(127,162,255,.16)}.wh .reply b{color:#F1F2FF}.wh .reply.agent b{color:#BFD0FF}
+.wh .reply.agent{background:rgba(94,234,212,.16)}.wh .reply b{color:#F1F2FF}.wh .reply.agent b{color:#99F6E4}
 .wh .meta{font-size:12px;color:#A9AFE0}
 .wh .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11px}
-.wh .act{border:1.5px solid #7FA2FF;background:rgba(127,162,255,.16);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#BFD0FF;font-size:13px}
+.wh .act{border:1.5px solid #5EEAD4;background:rgba(94,234,212,.16);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#99F6E4;font-size:13px}
 .wh .act.wait{border-style:dashed}
 .wh .act.done{border-color:#3D4488;background:#1B1F4B;color:#CDD1F2}
 .wh .act .ahead{display:flex;align-items:center;gap:8px;font-weight:600}
 .wh .act .ahead .t{margin-left:auto;font:500 11px "JetBrains Mono",monospace}
 .wh .act .where{font-size:12px;color:#CDD1F2;line-height:1.4}.wh .act .where code{font:11px "JetBrains Mono",monospace;background:rgba(255,255,255,.1);padding:0 4px;border-radius:3px}
 .wh .act ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;font:11.5px/1.45 "JetBrains Mono",monospace;color:#CDD1F2}
-.wh .act ol li{display:flex;gap:8px}.wh .act ol li .at{color:#A9AFE0;flex:none}.wh .act ol li:last-child{color:#BFD0FF;font-weight:600}
+.wh .act ol li{display:flex;gap:8px}.wh .act ol li .at{color:#A9AFE0;flex:none}.wh .act ol li:last-child{color:#99F6E4;font-weight:600}
 .wh .act.done ol li:last-child{color:#CDD1F2;font-weight:400}
 .wh .act summary{cursor:pointer;font-size:12px}
 .wh-umenu{position:absolute;left:43px;bottom:calc(100% + 10px);width:400px;max-width:calc(100vw - 48px);max-height:min(560px,calc(100dvh - 250px));background:#232860;border:1px solid #5A62A8;border-radius:12px;box-shadow:0 12px 32px rgba(6,8,32,.5);display:flex;flex-direction:column}
@@ -130,12 +135,12 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wh-umenu .ul{padding:0 6px 6px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0}
 .wh .urow{border-radius:8px}.wh .urow:hover,.wh .urow:focus-within{background:#2E3474}
 .wh .urow .um{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
-.wh .urow .um:focus-visible{outline:2px solid #7FA2FF;outline-offset:-2px}
+.wh .urow .um:focus-visible{outline:2px solid #5EEAD4;outline-offset:-2px}
 .wh .urow .uav{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2E3474;border:1.5px solid #5A62A8}
-.wh .urow.me .uav{background:#4A6FE8;border-color:#4A6FE8;color:#fff}
+.wh .urow.me .uav{background:#0F766E;border-color:#0F766E;color:#fff}
 .wh .urow .t{flex:1;min-width:0;display:flex;flex-direction:column}.wh .urow .t b{font-size:14px}.wh .urow .t .tl2{font-size:12px;color:#A9AFE0}
 .wh .urow .t b,.wh .urow .t .tl2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wh .cur{font:10px "JetBrains Mono",monospace;color:#BFD0FF;background:rgba(127,162,255,.16);border-radius:4px;padding:1px 5px}
+.wh .cur{font:10px "JetBrains Mono",monospace;color:#99F6E4;background:rgba(94,234,212,.16);border-radius:4px;padding:1px 5px}
 .wh-utip{position:absolute;left:calc(100% + 12px);width:300px;padding:12px 14px;background:#232860;border:1px solid #5A62A8;border-radius:10px;box-shadow:0 12px 32px rgba(6,8,32,.5);display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45;pointer-events:none;z-index:1}
 .wh-utip .mono{color:#A9AFE0}
 .wh-utip .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -144,7 +149,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wh-umenu .uf{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid #3D4488;background:#1B1F4B;border-radius:0 0 11px 11px;font:11px "JetBrains Mono",monospace;color:#A9AFE0}
 .wh-panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);z-index:14;background:#232860;border-left:1px solid #5A62A8;display:flex;flex-direction:column}
 .wh .phead{padding:16px 18px;border-bottom:1px solid #3D4488;display:flex;align-items:center;gap:10px}.wh .phead h2{margin:0;font:600 18px "Space Grotesk",Inter,sans-serif;flex:1}
-.wh .psearch{padding:10px 18px 0}.wh .psearch input{all:unset;box-sizing:border-box;width:100%;border:1.5px solid #3D4488;border-radius:8px;padding:7px 10px;font-size:13px;background:#232860;user-select:text}.wh .psearch input:focus{border-color:#7FA2FF}
+.wh .psearch{padding:10px 18px 0}.wh .psearch input{all:unset;box-sizing:border-box;width:100%;border:1.5px solid #3D4488;border-radius:8px;padding:7px 10px;font-size:13px;background:#232860;user-select:text}.wh .psearch input:focus{border-color:#5EEAD4}
 .wh .pfilter{display:flex;gap:6px;padding:10px 18px;border-bottom:1px solid #3D4488;flex-wrap:wrap}
 .wh .pfilter button{all:unset;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid #3D4488}.wh .pfilter button.on{background:#F1F2FF;color:#1B1F4B;border-color:#F1F2FF}
 .wh .plist{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
@@ -187,8 +192,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .coach{left:10px !important;right:10px !important;width:auto !important;bottom:10px !important;max-height:44% !important}
 .wh-card{left:-30px !important;top:calc(100% + 12px) !important;width:min(380px,calc(100vw - 56px)) !important}
 .wh-barwrap{top:10px;bottom:auto;right:10px}
-.wh-bar .lbl,.wh-bar kbd{display:none}
-.wh-bar button{padding:6px 9px}
+.wh-bar button:not(.ico){padding:6px 9px}
+.wh-bar button[data-tip]:hover::after,.wh-bar button[data-tip]:focus-visible::after{bottom:auto;top:calc(100% + 10px)}
 .wh-umenu,.wh-menu{bottom:auto !important;top:calc(100% + 10px)}
 .wh-umenu{left:auto !important;right:0;max-height:calc(100dvh - 330px)}
 .wh-umenu .caret{left:auto !important;right:calc(100% - 330px)}
@@ -198,7 +203,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .coach.compact .cb{display:none !important}
 .appmain{padding-bottom:60vh !important}
 .wh-bar .grip .dots,.wh-bar .sep{display:none}
-.wh-bar{gap:2px}.wh-bar button{padding:6px 8px}.wh-bar button.user{padding-right:6px}
+.wh-bar{gap:2px}.wh-bar button:not(.ico){padding:6px 8px}.wh-bar button.user{padding-right:6px}
 .seatrow{grid-template-columns:18px repeat(3,30px) 14px repeat(3,30px);gap:4px}
 .seat{width:30px;height:30px}
 .install-grid{grid-template-columns:minmax(0,1fr) !important}
@@ -590,13 +595,13 @@ button{font-family:inherit;cursor:pointer;color:inherit}
                   <span class="grip" title="Drag to move"><svg class="dots" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"></path></svg><svg viewBox="12 12 40 40" width="22" height="22" aria-hidden="true"><rect x="12" y="13" width="40" height="9" rx="4.5" fill="#4a6cff"/><rect x="12" y="26" width="13" height="25" rx="4.5" fill="#2a9ba3"/><rect x="29" y="26" width="23" height="25" rx="4.5" fill="#45c75b"/></svg></span>
                   <button class="{{ userCls }}" onClick="{{ toggleSwitcher }}" aria-haspopup="menu" aria-expanded="{{ switcherStr }}" title="Switch user (U)"><span class="av">{{ me.id }}</span><span class="hide-sm">{{ me.bar }}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
                   <span class="sep"></span>
-                  <button class="{{ tbBrowseCls }}" onClick="{{ browse }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"></path></svg><span class="lbl">Browse</span></button>
-                  <button class="{{ tbCommentCls }}" onClick="{{ toggleCmode }}" title="Comment mode (C)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span class="lbl">Comment</span> <kbd>C</kbd></button>
-                  <button onClick="{{ toggleThreads }}" title="All comment threads (T)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="lbl">Threads</span><sc-if value="{{ openCount }}" hint-placeholder-val="{{ true }}"><span class="wh-count">{{ openCount }}</span></sc-if><kbd>T</kbd></button>
+                  <button class="{{ tbBrowseCls }}" onClick="{{ browse }}" aria-label="Browse" data-tip="Browse"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"></path></svg><span class="lbl">Browse</span></button>
+                  <button class="{{ tbCommentCls }}" onClick="{{ toggleCmode }}" aria-label="Comment (C)" data-tip="Comment   C"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span class="lbl">Comment</span> <kbd>C</kbd></button>
+                  <button class="ico" onClick="{{ toggleThreads }}" aria-label="Threads (T)" data-tip="Threads   T"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="lbl">Threads</span><sc-if value="{{ openCount }}" hint-placeholder-val="{{ true }}"><span class="wh-count">{{ openCount }}</span></sc-if><kbd>T</kbd></button>
                   <span class="sep hide-sm"></span>
-                  <button class="{{ agentCls }}" onClick="{{ agentClick }}" title="{{ agentTip }}"><sc-if value="{{ agentRun }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if><sc-if value="{{ agentIdle }}" hint-placeholder-val="{{ true }}"><span class="{{ agentDot }}"></span></sc-if><span class="lbl">{{ agentLabel }}</span></button>
-                  <button onClick="{{ toggleMore }}" aria-label="More" aria-expanded="{{ moreStr }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
-                  <button class="wx" onClick="{{ mHide }}" aria-label="Minimise toolbar (H)" title="Minimise (H)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                  <button class="{{ agentCls }}" onClick="{{ agentClick }}" aria-label="{{ agentLabel }}" data-tip="{{ agentTip }}"><sc-if value="{{ agentRun }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if><sc-if value="{{ agentIdle }}" hint-placeholder-val="{{ true }}"><span class="{{ agentDot }}"></span></sc-if><span class="lbl">{{ agentLabel }}</span></button>
+                  <button class="ico" onClick="{{ toggleMore }}" aria-label="More" data-tip="More" aria-expanded="{{ moreStr }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
+                  <button class="wx" onClick="{{ mHide }}" aria-label="Minimise toolbar (H)" data-tip="Minimise   H"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
                 </div>
               </sc-if>
             </div>
@@ -638,12 +643,12 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         </sc-if>
 
         <sc-if value="{{ on.comment }}" hint-placeholder-val="{{ false }}">
-          <div class="cb" style="font-size: 13px; line-height: 1.5; border: 1.5px dashed #F0A47A; border-radius: 8px; padding: 8px 10px">{{ commentHint }}</div>
+          <div class="cb" style="font-size: 13px; line-height: 1.5; border: 1.5px dashed #A5B4FC; border-radius: 8px; padding: 8px 10px">{{ commentHint }}</div>
         </sc-if>
 
         <sc-if value="{{ on.agent }}" hint-placeholder-val="{{ false }}">
           <div class="cb" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-            <span style="flex: 1; font-size: 13px; color: #8FB0F5">{{ agentNote }}</span>
+            <span style="flex: 1; font-size: 13px; color: #5EEAD4">{{ agentNote }}</span>
             <sc-if value="{{ fixed }}" hint-placeholder-val="{{ false }}"><button class="mini" onClick="{{ replayAgent }}">Replay</button></sc-if>
           </div>
         </sc-if>
@@ -659,7 +664,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         </div>
         <div class="cb" aria-label="What you are looking at" style="display: flex; flex-wrap: wrap; gap: 4px 14px; border-top: 1px solid #3A3A36; padding-top: 8px; font-size: 11.5px; color: #D6D4CC">
           <span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 2px; background: #F5C518"></i>This tour</span>
-          <span style="display: flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 16px; border-radius: 8px; background: #2E3474; color: #F1F2FF; box-shadow: inset 0 0 0 1px #7FA2FF"><svg viewBox="12 12 40 40" width="11" height="11" aria-hidden="true"><rect x="12" y="13" width="40" height="9" rx="4.5" fill="#4a6cff"/><rect x="12" y="26" width="13" height="25" rx="4.5" fill="#2a9ba3"/><rect x="29" y="26" width="23" height="25" rx="4.5" fill="#45c75b"/></svg></span>Wireframe tool</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 16px; border-radius: 8px; background: #2E3474; color: #F1F2FF; box-shadow: inset 0 0 0 1px #5EEAD4"><svg viewBox="12 12 40 40" width="11" height="11" aria-hidden="true"><rect x="12" y="13" width="40" height="9" rx="4.5" fill="#4a6cff"/><rect x="12" y="26" width="13" height="25" rx="4.5" fill="#2a9ba3"/><rect x="29" y="26" width="23" height="25" rx="4.5" fill="#45c75b"/></svg></span>Wireframe tool</span>
           <span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 2px; border: 1.5px dashed #D6D4CC; box-sizing: border-box"></i>The wireframe it built</span>
         </div>
       </section>
@@ -704,12 +709,12 @@ button{font-family:inherit;cursor:pointer;color:inherit}
             Claude Code · ~/Wireframes
           </div>
           <div aria-live="polite" style="flex: 1; padding: 18px 20px; font: 14px/1.8 'JetBrains Mono', monospace; color: #E9E7E0">
-            <span class="tl"><span style="color: #8FB0F5">›</span> /sketch an airline booking flow where travellers pick their seats<sc-if value="{{ termIdle }}" hint-placeholder-val="{{ true }}"> <span class="cursor"></span></sc-if></span>
+            <span class="tl"><span style="color: #5EEAD4">›</span> /sketch an airline booking flow where travellers pick their seats<sc-if value="{{ termIdle }}" hint-placeholder-val="{{ true }}"> <span class="cursor"></span></sc-if></span>
             <sc-for list="{{ termLines }}" as="ln" hint-placeholder-count="6">
               <span class="tl" style="{{ ln.style }}">{{ ln.t }}</span>
             </sc-for>
             <sc-if value="{{ termBusy }}" hint-placeholder-val="{{ false }}">
-              <span class="tl" style="color: #8FB0F5; display: flex; align-items: center; gap: 8px; margin-top: 2px"><span class="spin"></span>Building…</span>
+              <span class="tl" style="color: #5EEAD4; display: flex; align-items: center; gap: 8px; margin-top: 2px"><span class="spin"></span>Building…</span>
             </sc-if>
           </div>
         </div>
@@ -728,7 +733,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
           <sc-for list="{{ installCmds }}" as="ic" hint-placeholder-count="3">
             <div style="display: flex; flex-direction: column; gap: 8px">
               <span style="font: 500 12px 'JetBrains Mono', monospace; color: #A8A69E">{{ ic.step }}</span>
-              <div style="position: relative; background: #2A2A27; border-radius: 10px; padding: 14px 86px 14px 14px; font: 13px/1.5 'JetBrains Mono', monospace; color: #E9E7E0; user-select: text; word-break: break-word"><span style="color: #8FB0F5">›</span> {{ ic.cmd }}<button class="copy" onClick="{{ ic.copy }}" aria-label="{{ ic.aria }}">{{ ic.btn }}</button></div>
+              <div style="position: relative; background: #2A2A27; border-radius: 10px; padding: 14px 86px 14px 14px; font: 13px/1.5 'JetBrains Mono', monospace; color: #E9E7E0; user-select: text; word-break: break-word"><span style="color: #5EEAD4">›</span> {{ ic.cmd }}<button class="copy" onClick="{{ ic.copy }}" aria-label="{{ ic.aria }}">{{ ic.btn }}</button></div>
             </div>
           </sc-for>
         </div>
@@ -833,8 +838,8 @@ var LBC = [
     attrs: [['variant', 'info · warning · problem · success'], ['title', 'Bold lead-in'], ['dismissible', 'Adds a close button']], states: 'warning/problem = dashed · success = 2px stroke.',
     live: [sp('Fare expired. Prices changed, so search again.', FULL + 'border:1.5px dashed #1C1C1A;border-radius:8px;background:#fff;padding:10px 12px'), sp('Seats saved.', FULL + 'border:2px solid #1C1C1A;border-radius:8px;background:#fff;padding:10px 12px')] },
   { id: 'pin', name: 'Comment pin', tag: 'harness · pin', cat: 'Harness', desc: 'Marks where a comment was left, anchored to the element.',
-    attrs: [['orange', 'Open'], ['blue ↻', 'With the agent'], ['white ✓', 'Resolved (hidden unless shown)']], states: 'Colour belongs to the harness: orange for comments, blue for the agent.',
-    live: [sp('3', PIN + 'background:#C2410C'), sp('↻', PIN + 'background:#2B59C3'), sp('✓', PIN + 'background:#fff;color:#55554F;border-color:#8A887F')] }
+    attrs: [['indigo', 'Open'], ['teal ↻', 'With the agent'], ['white ✓', 'Resolved (hidden unless shown)']], states: 'Colour belongs to the harness: indigo for comments, teal for the agent.',
+    live: [sp('3', PIN + 'background:#5850EC'), sp('↻', PIN + 'background:#0F766E'), sp('✓', PIN + 'background:#fff;color:#55554F;border-color:#8A887F')] }
 ];
 function lbLabel(k) { for (var i = 0; i < LBCATS.length; i++) if (LBCATS[i][0] === k) return LBCATS[i][1]; return k; }
 
@@ -879,7 +884,7 @@ class Component extends DCLogic {
       try { self.mainEl.scrollBy({ top: d, behavior: 'smooth' }); } catch (err) { self.mainEl.scrollTop += d; }
     }, 120);
   }
-  // harness.js flash(): a blue toast for 4.5 s
+  // harness.js flash(): a teal toast for 4.5 s
   flash(text) {
     var self = this;
     clearTimeout(this.tt);
@@ -1186,7 +1191,7 @@ class Component extends DCLogic {
       briefStyle: slide(brief, 'background:#F7F6F2;'),
       installStyle: slide(inst, 'background:#1C1C1A;color:#F7F6F2;user-select:text;'),
       coachStyle: 'position:absolute;left:16px;bottom:16px;width:420px;max-height:calc(100% - 32px);overflow:auto;box-sizing:border-box;background:#1C1C1A;color:#F7F6F2;border:0;border-radius:14px;box-shadow:0 20px 50px -16px rgba(0,0,0,.45);padding:16px 18px;display:flex;flex-direction:column;gap:10px;z-index:20;' + (hideCoach ? 'opacity:0;transform:translateY(40px);pointer-events:none;' : 'opacity:1;transform:none;'),
-      heroChips: [['Seeded test users', 'users', INK], ['Shared world', 'world', INK], ['Comments that reach the agent', 'comment', '#C2410C'], ['Live agent progress', 'agent', '#2B59C3'], ['Inside your existing product', 'embed', INK], ['74 greyscale components', 'library', INK], ['Spec it your way', 'handoff', INK]].map(function (c) {
+      heroChips: [['Seeded test users', 'users', INK], ['Shared world', 'world', INK], ['Comments that reach the agent', 'comment', '#5850EC'], ['Live agent progress', 'agent', '#0F766E'], ['Inside your existing product', 'embed', INK], ['74 greyscale components', 'library', INK], ['Spec it your way', 'handoff', INK]].map(function (c) {
         return { label: c[0], dot: 'width:8px;height:8px;border-radius:50%;background:' + c[2], go: function () { self.go(idx(c[1])); } }; }),
 
       termLines: termLines, termIdle: st.built === 'idle', termBusy: st.built === 'running',
@@ -1272,12 +1277,12 @@ class Component extends DCLogic {
       browse: function () { self.setState({ cmode: false, comment: self.state.comment === 'composing' ? 'none' : self.state.comment }); },
       toggleCmode: function () { if (self.state.comment === 'none') self.setState({ cmode: !self.state.cmode, switcher: false, threads: false, moreOpen: false }); },
       toggleThreads: function () { self.setState({ threads: !self.state.threads, switcher: false, moreOpen: false }); },
-      tbBrowseCls: st.cmode ? '' : 'on ink', tbCommentCls: st.cmode ? 'on' : '',
+      tbBrowseCls: st.cmode ? 'ico' : 'ico on ink', tbCommentCls: st.cmode ? 'ico on' : 'ico',
       openCount: cnt.active ? String(cnt.active) : '',
       agentRun: agentRun, agentIdle: !agentRun, agentDot: 'wh-dot listen',
-      agentCls: 'agent' + (agentRun ? ' busy' : ''),
+      agentCls: 'agent' + (agentRun ? ' busy' : ' ico'),
       agentLabel: agentRun ? 'Agent working on #3 · ' + agentClock : 'Agent listening',
-      agentTip: agentRun ? 'See what the agent is doing' : 'Comments you send reach Claude Code right away.',
+      agentTip: agentRun ? 'Agent working on #3. See what the agent is doing' : 'Agent listening. Comments you send reach Claude Code right away.',
       agentClick: function () {
         if (self.state.comment === 'working') { self.setState({ thCard: true, threads: false }); return; }
         self.flash('Claude Code is listening. Tick “Send to coding agent” on a comment and it gets it within seconds.');
