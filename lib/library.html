@@ -84,7 +84,8 @@
   .wf-x-lib-tag { font: 13px 'JetBrains Mono', monospace; background: #EFEDE6; border-radius: 4px; padding: 3px 8px; align-self: flex-start; overflow-wrap: anywhere; }
   p.wf-x-lib-desc { margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A36; }
   .wf-x-lib-blk { display: flex; flex-direction: column; gap: 8px; }
-  .wf-x-lib-live { border: 1px solid #D6D4CC; border-radius: 10px; padding: 16px; background: #F7F6F2; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+  /* Live examples follow the wireframe theme picked in the toolbar; the library page itself does not. */
+  .wf-x-lib-live { border: 1px solid #D6D4CC; border-radius: 10px; padding: 16px; background: var(--wf-paper); color: var(--wf-ink); display: flex; flex-direction: column; gap: 12px; overflow: auto; }
   .wf-x-lib-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
   .wf-x-lib-icons div { display: flex; align-items: center; gap: 8px; font: 11px 'JetBrains Mono', monospace; color: #55554F; }
   .wf-x-lib-attrs { border-top: 1px solid #D6D4CC; }

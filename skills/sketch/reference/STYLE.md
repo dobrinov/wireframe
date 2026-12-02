@@ -4,7 +4,7 @@ Every wireframe uses only these rules and the tokens in `/_wf/wf.css`. Follow th
 
 ## Principles
 1. **Structure, not style.** Show what is there and how it behaves. No brand, imagery or decoration.
-2. **Greyscale only.** Colour belongs to the harness: blue for the agent, orange for comments. A design that uses colour reads as feedback.
+2. **Greyscale only.** Colour belongs to the harness: blue for the agent, orange for comments. A design that uses colour reads as feedback. A theme may tint the greys (see Themes), never add a colour.
 3. **States without colour.** Fill, stroke weight, dashes and a text mark carry meaning. Nothing relies on red or green.
 4. **One stroke language.** Three line weights, five radii, one flat offset shadow. Never blur, gradients or glow.
 
@@ -27,6 +27,9 @@ Every wireframe uses only these rules and the tokens in `/_wf/wf.css`. Follow th
 | `--wf-h-sm` / `-md` / `-lg` | 28 / 36 / 44 px | control heights |
 | `--wf-shadow-1` / `-2` | 4px 4px 0 divider / 6px 6px 0 line | menus and popovers / modals |
 | `--wf-font` / `-display` / `-mono` | Inter / Space Grotesk / JetBrains Mono | body / h1–h2 / ids, keys, code |
+
+## Themes
+The person viewing a prototype picks a theme in the toolbar: Paper (the values above), Sage, Graphite or Lilac, each in light or dark. A theme only swaps the colour tokens, so a screen built from `var(--wf-*)` works in all eight without changes. Raw hex, `white` or `black` breaks in dark mode: in dark themes `--wf-ink` is light and `--wf-on-ink` is dark. Use `--wf-scrim` behind overlays and `--wf-note` / `--wf-note-ink` for sticky notes.
 
 Type scale: Display 28/700 (Space Grotesk) · Title 20/600 (Space Grotesk) · Heading 16/600 · Body 14/400, line-height 1.45 · Label 13/500 · Caption 12 muted · Mono 12.
 

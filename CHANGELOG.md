@@ -4,6 +4,11 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.5.0 · 2026-12-02
+
+- **Wireframe themes.** The new Theme button in the toolbar gives the wireframe its own colours: Paper (the current warm grey), Sage, Graphite or Lilac. The toolbar, pins and comments keep their look, so you can always tell the tool from the design.
+- **Light and dark.** Each theme has a light and a dark mode, or System to follow your computer. Your choice is remembered for each prototype in this browser, and the component library's live examples follow it too.
+
 ## 0.4.2 · 2026-12-02
 
 - **Switching users is a menu now.** The user button opens a small menu instead of a full-screen window, so the page stays in view. Hover a user to sign in as them, or open the arrow on their row to see why they exist and what to test. Arrow keys, Enter and Esc work too.
