@@ -4,6 +4,11 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.4.1 · 2026-12-02
+
+- **Put the toolbar anywhere.** Drag it by the dots and it stays where you drop it. It snaps into the usual corners and edges only when you bring it close to one.
+- **Smaller when minimised.** The minimised toolbar is just the dots and the logo. Click the logo or press H to open it again.
+
 ## 0.4.0 · 2026-12-02
 
 - **From wireframe to spec.** `/sketch spec` now starts with `wf export`. It renders every screen as every test user and writes `export/INVENTORY.md`, a fixed list of what each user sees and can do, which the spec is written from. It also lists anything still open (questions, unresolved comments, placeholder text) before you hand over.
