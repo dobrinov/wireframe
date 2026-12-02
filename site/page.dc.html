@@ -59,6 +59,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wh{font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1C1C1A;text-align:left;white-space:normal;cursor:auto}
 .wh *,.wh-barwrap *{box-sizing:border-box}
 .wh-barwrap{position:absolute;right:16px;bottom:16px;z-index:13;max-width:calc(100% - 24px);transition:opacity .3s,visibility .3s}
+.uchip{border:1px solid #6B6A64;background:transparent;color:#F7F6F2;border-radius:999px;padding:2px 9px;font:600 12px "JetBrains Mono",monospace}.uchip:hover{border-color:#F7F6F2}.uchip.on{background:#F7F6F2;color:#1C1C1A;border-color:#F7F6F2}
 .wh-barwrap.off{opacity:0;visibility:hidden;pointer-events:none}
 .wh-bar{display:flex;align-items:center;gap:4px;background:#1C1C1A;color:#fff;border-radius:26px;padding:5px;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap;overflow:hidden}
 .wh-bar .grip{display:inline-flex;align-items:center;gap:2px;padding:0 6px 0 2px;color:#fff;cursor:grab}
@@ -277,7 +278,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
               <div class="hide-sm" style="flex: none; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #fff; border-bottom: 1.5px solid #1C1C1A">
                 <span style="flex: 0 1 300px; height: 32px; border: 1.5px solid #8A887F; border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: #55554F; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>Search bookings</span>
                 <span style="flex: 1"></span>
-                <span style="width: 30px; height: 30px; border-radius: 50%; background: #EFEDE6; border: 1.5px solid #8A887F; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; box-sizing: border-box">{{ me.id }}</span>
+                <span style="width: 30px; height: 30px; border-radius: 50%; background: #EFEDE6; border: 1.5px solid #8A887F; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; box-sizing: border-box">{{ viewer.id }}</span>
               </div>
               <div class="appmain" ref="{{ mainRef }}" onWheel="{{ stop }}" onTouchStart="{{ stop }}" onTouchEnd="{{ stop }}" style="flex: 1; min-height: 0; overflow: auto; padding: 20px 24px 84px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
                 <sc-if value="{{ banner }}" hint-placeholder-val="{{ false }}">
@@ -627,7 +628,14 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         </sc-if>
 
         <sc-if value="{{ on.users }}" hint-placeholder-val="{{ false }}">
-          <div style="font-size: 13px; line-height: 1.5; background: rgba(255,255,255,.08); color: #F7F6F2; border-radius: 8px; padding: 8px 10px">Signed in as <b>{{ me.name }}</b>. {{ me.why }}</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; background: rgba(255,255,255,.08); color: #F7F6F2; border-radius: 8px; padding: 8px 10px">
+            <div style="display: flex; flex-wrap: wrap; gap: 5px" role="group" aria-label="See the screen as">
+              <sc-for list="{{ users }}" as="u" hint-placeholder-count="6">
+                <button class="{{ u.chipCls }}" onClick="{{ u.pick }}" aria-pressed="{{ u.shownStr }}" title="{{ u.name }}">{{ u.id }}</button>
+              </sc-for>
+            </div>
+            <div><b>{{ viewerLead }}</b> {{ viewer.diff }}</div>
+          </div>
         </sc-if>
 
         <sc-if value="{{ on.world }}" hint-placeholder-val="{{ false }}">
@@ -753,7 +761,7 @@ var STEPS = [
   { key: 'intro', nav: 'Intro' },
   { key: 'brief', nav: 'Brief' },
   { key: 'build', nav: 'Build', title: 'Working, not pictures', body: 'Pages link, forms save and the rules apply. Try it: pick seats for Alex and Sam and watch the total. The exit row is blocked for now. Remember that one.' },
-  { key: 'users', nav: 'Seeded users', title: 'The people who break it come included', body: 'Each prototype ships with a cast: someone with no trips, someone with every perk, one person per role and the edge cases. Open the chevron to see why each one exists and what to test, then sign in. Tomás joined in v3, when fare holds arrived. In the prototype, press U.' },
+  { key: 'users', nav: 'Seeded users', title: 'The people who break it come included', body: 'Each prototype ships with a cast: someone with no trips, someone with every perk, one person per role and the edge cases. Open the chevron and the screen behind previews that person, or tap their initials here to sign in. Tomás joined in v3, when fare holds arrived. In the prototype, press U.' },
   { key: 'world', nav: 'Shared world', title: 'One world, many people', body: 'Users share the same data, so hand-offs really flow. Alex books seats for himself and Sam. Switch to Sam and the trip is already in his account.' },
   { key: 'comment', nav: 'Comment', title: 'Point at the problem', body: 'Alex wants the extra legroom of the exit row, but it’s blocked. Press C, click row 12, say what you want and keep Send to coding agent ticked.' },
   { key: 'agent', nav: 'Agent', title: 'Watch it get fixed', body: 'The comment carries the screen, the exact element and the user you were signed in as. Your /sketch session picks it up and each step streams onto the comment. No session open? A short background run does it.' },
@@ -769,12 +777,12 @@ function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
 // Seeded users, shaped like seed/users.json (role, email, tagline, why, stats, flags, tests).
 var USERS = [
-  { id: 'EN', name: 'Elif Novak', role: 'Traveller · just joined', email: 'elif@demo.wf', tagline: 'Brand-new account, no trips', why: 'Shows every empty state. If a screen breaks with no data, Elif finds it.', stats: { Trips: 0 }, flags: { Tier: 'Basic' }, tests: ['Empty My trips', 'First booking'], view: 'empty' },
-  { id: 'SO', name: 'Sam Okafor', role: 'Traveller · frequent flyer', email: 'sam@demo.wf', tagline: 'Past and upcoming trips, one cancelled', why: 'The typical traveller: trips in every status, a refund, and the trip Alex books for him.', stats: { Trips: 4, Upcoming: 2 }, flags: { Tier: 'Silver' }, tests: ['Trip statuses', 'Trips booked by someone else'], view: 'trips' },
-  { id: 'AR', name: 'Alex Reyes', role: 'Booker · trip for two', email: 'alex@demo.wf', tagline: 'Booking LHR → LIS for himself and Sam', why: 'Mid-booking with two passengers, so seat prices, the total and the exit row rule all show.', stats: { Passengers: 2 }, flags: { Tier: 'Basic', Fare: 'Held' }, tests: ['Seat prices and total', 'Exit row rule'], view: 'book' },
-  { id: 'PW', name: 'Priya Walsh', role: 'Gold member', email: 'priya@demo.wf', tagline: 'Every perk on, legroom included', why: 'Turns on every gold perk: legroom seats are included, and lounges and miles appear in the menu.', stats: { Trips: 31 }, flags: { Tier: 'Gold' }, tests: ['Included legroom seats', 'Gold-only menu items'], view: 'book', gold: true },
-  { id: 'VR', name: 'Vik Rao', role: 'Airline support · read-only', email: 'vik@demo.wf', tagline: 'Sees bookings, cannot buy', why: 'Checks the read-only path: support sees the seat map and the booking, but every buy action is disabled.', stats: {}, flags: { Role: 'Support', Permissions: 'view' }, tests: ['Disabled actions'], view: 'book', ro: 'support' },
-  { id: 'TM', name: 'Tomás Meyer', role: 'Booker · fare expired', email: 'tomas@demo.wf', tagline: 'Held fare expired, prices changed', why: 'Added in v3, when fare holds arrived: his held fare expired, so the seats lock until he searches again.', stats: {}, flags: { Fare: 'Expired', Added: 'v3' }, tests: ['Expired fare alert', 'Locked seat map'], view: 'book', ro: 'expired' }
+  { id: 'EN', diff: 'No trips and nothing in progress, so My trips shows its empty state and the menu is short.', name: 'Elif Novak', role: 'Traveller · just joined', email: 'elif@demo.wf', tagline: 'Brand-new account, no trips', why: 'Shows every empty state. If a screen breaks with no data, Elif finds it.', stats: { Trips: 0 }, flags: { Tier: 'Basic' }, tests: ['Empty My trips', 'First booking'], view: 'empty' },
+  { id: 'SO', diff: 'My trips lists his trips in every status, including a cancelled one that was refunded.', name: 'Sam Okafor', role: 'Traveller · frequent flyer', email: 'sam@demo.wf', tagline: 'Past and upcoming trips, one cancelled', why: 'The typical traveller: trips in every status, a refund, and the trip Alex books for him.', stats: { Trips: 4, Upcoming: 2 }, flags: { Tier: 'Silver' }, tests: ['Trip statuses', 'Trips booked by someone else'], view: 'trips' },
+  { id: 'AR', diff: 'Mid-booking for two: seat prices, the running total and the blocked exit row.', name: 'Alex Reyes', role: 'Booker · trip for two', email: 'alex@demo.wf', tagline: 'Booking LHR → LIS for himself and Sam', why: 'Mid-booking with two passengers, so seat prices, the total and the exit row rule all show.', stats: { Passengers: 2 }, flags: { Tier: 'Basic', Fare: 'Held' }, tests: ['Seat prices and total', 'Exit row rule'], view: 'book' },
+  { id: 'PW', diff: 'Legroom seats show as included, and Lounges and Miles join the menu.', name: 'Priya Walsh', role: 'Gold member', email: 'priya@demo.wf', tagline: 'Every perk on, legroom included', why: 'Turns on every gold perk: legroom seats are included, and lounges and miles appear in the menu.', stats: { Trips: 31 }, flags: { Tier: 'Gold' }, tests: ['Included legroom seats', 'Gold-only menu items'], view: 'book', gold: true },
+  { id: 'VR', diff: 'A support menu, a read-only banner, and every buy action disabled.', name: 'Vik Rao', role: 'Airline support · read-only', email: 'vik@demo.wf', tagline: 'Sees bookings, cannot buy', why: 'Checks the read-only path: support sees the seat map and the booking, but every buy action is disabled.', stats: {}, flags: { Role: 'Support', Permissions: 'view' }, tests: ['Disabled actions'], view: 'book', ro: 'support' },
+  { id: 'TM', diff: 'An expired-fare alert, and the seat map stays locked until he searches again.', name: 'Tomás Meyer', role: 'Booker · fare expired', email: 'tomas@demo.wf', tagline: 'Held fare expired, prices changed', why: 'Added in v3, when fare holds arrived: his held fare expired, so the seats lock until he searches again.', stats: {}, flags: { Fare: 'Expired', Added: 'v3' }, tests: ['Expired fare alert', 'Locked seat map'], view: 'book', ro: 'expired' }
 ];
 function user(id) { for (var i = 0; i < USERS.length; i++) if (USERS[i].id === id) return USERS[i]; return USERS[2]; }
 
@@ -984,8 +992,9 @@ class Component extends DCLogic {
     var self = this, st = this.state, step = st.step, S = STEPS[step], key = S.key;
     var intro = key === 'intro', inst = key === 'install', brief = key === 'brief';
     var on = {}; STEPS.forEach(function (x) { on[x.key] = x.key === key; });
-    var me = user(st.user), ro = !!me.ro, gold = !!me.gold;
-    var meV = Object.assign({}, me, { bar: me.name.split(' ')[0] + ' · ' + me.role });
+    var real = user(st.user), previewing = key === 'users' && st.switcher && st.uOpen && st.uOpen !== st.user;
+    var me = previewing ? user(st.uOpen) : real, ro = !!me.ro, gold = !!me.gold;
+    var meV = Object.assign({}, real, { bar: real.name.split(' ')[0] + ' · ' + real.role });
     var host = key === 'embed';
 
     var colors = { d: '#A8A69E', ok: '#9BD3A4' };
@@ -1134,7 +1143,7 @@ class Component extends DCLogic {
       Object.keys(u.stats).forEach(function (k) { facts.push({ k: k, v: String(u.stats[k]) }); });
       Object.keys(u.flags).forEach(function (k) { facts.push({ k: k, v: String(u.flags[k]) }); });
       return { id: u.id, name: u.name, tagline: u.tagline, why: u.why, roleEmail: u.role + ' · ' + u.email, facts: facts, tests: u.tests,
-        me: isMe, notMe: !isMe, open: open, openStr: open ? 'true' : 'false', rowCls: 'urow' + (isMe ? ' me' : '') + (open ? ' open' : ''),
+        me: isMe, notMe: !isMe, chipCls: 'uchip' + (u.id === me.id ? ' on' : ''), shownStr: u.id === me.id ? 'true' : 'false', open: open, openStr: open ? 'true' : 'false', rowCls: 'urow' + (isMe ? ' me' : '') + (open ? ' open' : ''),
         aria: 'Sign in as ' + u.name, detAria: 'Details for ' + u.name,
         pick: function () { self.signIn(u.id); },
         toggle: function () { self.setState({ uOpen: open ? '' : u.id }); } };
@@ -1253,7 +1262,8 @@ class Component extends DCLogic {
       replayAgent: function () { self.setState({ seats: self.state.seats.filter(function (s) { return parseInt(s, 10) !== 12; }), exitOk: false, thCard: true }); self.send(); },
 
       // toolbar (harness.js renderBar())
-      switcher: st.switcher, switcherStr: st.switcher ? 'true' : 'false', users: users, me: meV,
+      switcher: st.switcher, switcherStr: st.switcher ? 'true' : 'false', users: users, me: meV, viewer: me,
+      viewerLead: (previewing ? 'Previewing ' : 'Signed in as ') + me.name + '.',
       userCls: 'user' + (st.switcher ? ' open' : ''),
       toggleSwitcher: function () { self.setState({ switcher: !self.state.switcher, threads: false, moreOpen: false, uOpen: '' }); },
       browse: function () { self.setState({ cmode: false, comment: self.state.comment === 'composing' ? 'none' : self.state.comment }); },
