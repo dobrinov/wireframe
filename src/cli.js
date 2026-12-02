@@ -42,7 +42,8 @@ Info
   wf docs [style|components|patterns|personas]   Print the reference docs
   wf version               Print the installed version
   wf changelog [--all]     What changed in this version (--all: every version)
-  wf update [--check]      Check for a newer version and install it (--check: only check)
+  wf update [--check]      Check for a newer version and install it (--check: only check;
+                           --notify: one-line notice for Claude Code's session start, silent when up to date)
   wf telemetry [on|off]    Anonymous usage counts: show, turn on or turn off
 `;
 
@@ -469,6 +470,25 @@ async function stopServer(info) {
 }
 
 const plain = (s) => String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
+// `wf update --notify`: run by the plugin's SessionStart hook. Prints nothing unless a newer
+// version is out; then a hook reply that shows the person a one-line notice and tells Claude how to
+// update. Uses the one-hour cache, and never fails: a broken check must not get in the way of a session.
+async function notifyUpdate() {
+  try {
+    const u = await updateInfo();
+    if (!u.available) return;
+    const msg = `Wireframe ${u.latest} is available (you have ${u.current}). Type /sketch update to get it.`;
+    const what = u.news.slice(0, 3).map((r) => `${r.version}: ${r.changes.map(plain).join(' ')}`).join('\n');
+    console.log(JSON.stringify({
+      systemMessage: msg,
+      hookSpecificOutput: {
+        hookEventName: 'SessionStart',
+        additionalContext: `${msg}\nIf the person uses /sketch or asks about Wireframe in this session, mention this once in one line before you start, and offer to run the update (the /sketch skill's Update section). What's new:\n${what}`,
+      },
+    }));
+  } catch {}
+}
+
 const printRelease = (r) => {
   console.log(`${r.version}${r.date ? ` · ${r.date}` : ''}`);
   for (const c of r.changes) console.log(`  - ${plain(c)}`);
@@ -484,6 +504,7 @@ function cmdChangelog(flags) {
 }
 
 async function cmdUpdate(flags) {
+  if (flags.notify) return notifyUpdate();
   const u = await updateInfo({ force: true });
   if (flags.json) return console.log(JSON.stringify(u, null, 2));
   if (!u.checked && !u.available) {

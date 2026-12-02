@@ -170,6 +170,25 @@ test('updateInfo reports newer releases from the published changelog and caches 
   }
 });
 
+test('wf update --notify: a session-start notice only when a newer version is out', async () => {
+  const body = { text: '## 99.0.0 · 2030-01-01\n- **Shiny.** New\n' };
+  const srv = http.createServer((req, res) => res.end(body.text));
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  // Async, so this process's test server can answer while the CLI waits on it.
+  const { execFile } = await import('node:child_process');
+  const run = (cache) => new Promise((resolve, reject) => execFile(process.execPath, [WF, 'update', '--notify'], { encoding: 'utf8', env: { ...process.env, CI: '', WF_NO_UPDATE_CHECK: '', WF_UPDATE_URL: `http://127.0.0.1:${srv.address().port}/CHANGELOG.md`, WF_UPDATE_CACHE: path.join(tmp(), cache) } }, (err, out) => (err ? reject(err) : resolve(out))));
+  try {
+    const out = JSON.parse(await run('a.json'));
+    assert.match(out.systemMessage, /Wireframe 99\.0\.0 is available .*\/sketch update/);
+    assert.equal(out.hookSpecificOutput.hookEventName, 'SessionStart');
+    assert.match(out.hookSpecificOutput.additionalContext, /99\.0\.0: Shiny\. New/);
+    body.text = '## 0.0.1\n- Old\n';
+    assert.equal(await run('b.json'), '', 'silent when up to date');
+  } finally { srv.close(); }
+  const hook = JSON.parse(fs.readFileSync('hooks/hooks.json', 'utf8')).hooks.SessionStart[0].hooks[0];
+  assert.match(hook.command, /update --notify/);
+});
+
 test('telemetry: install once, update on version change, nothing when off', async () => {
   const { track } = await import('../src/telemetry.js');
   const { VERSION } = await import('../src/update.js');

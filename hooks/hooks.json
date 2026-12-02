@@ -1,0 +1,17 @@
+{
+  "description": "Tell the person when a newer version of Wireframe is out, once per Claude Code session.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "N=\"$(command -v node 2>/dev/null)\"; [ -n \"$N\" ] || N=\"$HOME/.wireframe/runtime/bin/node\"; [ -x \"$N\" ] && \"$N\" \"${CLAUDE_PLUGIN_ROOT}/bin/wf.js\" update --notify 2>/dev/null; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

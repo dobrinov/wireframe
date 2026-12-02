@@ -50,7 +50,7 @@ A code repository means the nearest folder above with `.git`, holding app code. 
 
 ## 2b. Update
 
-Prototypes show a banner when a new version is out, telling people to type `/sketch update`.
+When a new version is out, Claude Code shows a one-line notice as a session starts, and prototypes show a banner. Both tell people to type `/sketch update`. If that notice is in this session and the person uses /sketch for anything else, mention it once in one line and offer to update before you start.
 
 1. Run `wf update`. It checks GitHub, prints what changed, and runs `claude plugin marketplace update dobrinov` and `claude plugin update wireframe@dobrinov`.
 2. If it says Wireframe is already the latest, say so in one line. If it could not reach GitHub, say that and stop.

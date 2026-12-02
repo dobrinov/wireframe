@@ -9,7 +9,7 @@ import { KIT_ROOT, readJSON, writeJSON } from './project.js';
 export const CHANGELOG_URL = 'https://raw.githubusercontent.com/dobrinov/wireframe/main/CHANGELOG.md';
 export const UPDATE_COMMANDS = ['claude plugin marketplace update dobrinov', 'claude plugin update wireframe@dobrinov'];
 const CACHE = path.join(os.homedir(), '.wireframe', 'update-check.json');
-const MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const MAX_AGE_MS = 60 * 60 * 1000;
 const RETRY_MS = 60 * 60 * 1000; // after a failed check (offline, firewall), wait this long before trying again
 const inflight = new Map();
 
@@ -48,7 +48,7 @@ export function updateCheckDisabled(config = {}) {
   return config.updateCheck === false || !!process.env.WF_NO_UPDATE_CHECK || !!process.env.CI;
 }
 
-// The newest published changelog, from a 12-hour cache or GitHub. Never throws.
+// The newest published changelog, from a one-hour cache or GitHub. Never throws.
 // { releases, fresh }: fresh is false when GitHub couldn't be reached and the releases are an old cache (or null).
 // Concurrent checks (several tabs, server startup) share one request.
 export function fetchLatest({ force = false, url = process.env.WF_UPDATE_URL || CHANGELOG_URL, cacheFile = process.env.WF_UPDATE_CACHE || CACHE } = {}) {
