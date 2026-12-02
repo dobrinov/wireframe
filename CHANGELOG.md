@@ -4,6 +4,11 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.4.2 · 2026-12-02
+
+- **Switching users is a menu now.** The user button opens a small menu instead of a full-screen window, so the page stays in view. Hover a user to sign in as them, or open the arrow on their row to see why they exist and what to test. Arrow keys, Enter and Esc work too.
+- The minimised toolbar is now the same height as the open one.
+
 ## 0.4.1 · 2026-12-02
 
 - **Put the toolbar anywhere.** Drag it by the dots and it stays where you drop it. It snaps into the usual corners and edges only when you bring it close to one.
