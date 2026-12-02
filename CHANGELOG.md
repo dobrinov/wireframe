@@ -4,6 +4,10 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.5.5 · 2026-12-02
+
+- The toolbar shows the new logo’s coloured blocks on their own, without the dark tile, so the mark sits cleanly on the indigo bar.
+
 ## 0.5.4 · 2026-12-02
 
 - **New logo.** Wireframe now has a screen-layout mark (header, sidebar and content blocks) on the same dark tile as the other tools at dobrinov.github.io/tools.
