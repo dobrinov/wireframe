@@ -23,7 +23,7 @@ Type `/sketch` and a one-line brief. Claude plans the screens, data and a cast o
 | `wf` helper | `bin/wf.js`, `src/` | Zero-dependency Node CLI: local server, comment inbox, agent bridge, lint, doctor, setup |
 | Installer | `install/bootstrap.sh`, `install/bootstrap.ps1` | For computers without Node: installs a private runtime in `~/.wireframe/runtime`, no admin rights needed |
 | Example | `examples/expense-approvals/` | Six screens, six seeded users, the reference prototype |
-| Website | `site/`, `scripts/build-site.js` | The marketing page plus the live library, published to GitHub Pages by `.github/workflows/pages.yml`. Preview with `node scripts/build-site.js` and open `_site/index.html` |
+| Website | `site/`, `scripts/build-site.js` | The marketing page plus the live library, published to GitHub Pages by `.github/workflows/pages.yml`. The page is a guided tour written as a Claude Design page (`site/page.dc.html`) and rendered by `site/dc.js`; the static page inside `<noscript>` in `site/index.html` shows without JavaScript. Preview with `node scripts/build-site.js && python3 -m http.server -d _site` |
 
 ## Install
 

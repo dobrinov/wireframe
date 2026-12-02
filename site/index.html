@@ -29,7 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<noscript><link rel="stylesheet" href="site.css"></noscript>
+<script type="importmap">{"imports":{"react":"https://esm.sh/react@18.3.1","react-dom/client":"https://esm.sh/react-dom@18.3.1/client"}}</script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-puavYNHvRaqGosyq4oBsN.js"></script>
 <script>
@@ -38,6 +39,9 @@
 </script>
 </head>
 <body>
+<div id="app"></div>
+<!-- The guided tour renders into #app. Without JavaScript, or if the tour can't load, this static page shows instead. -->
+<noscript id="fallback">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
@@ -288,20 +292,16 @@ Let me approve over-policy rows with a note instead of blocking.
     <span class="r">A plugin for Claude Code</span>
   </div>
 </footer>
-
+</noscript>
 <script>
-  // Copy buttons for the install commands.
-  document.querySelectorAll('[data-copy]').forEach((el) => {
-    const b = document.createElement('button');
-    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
-    b.setAttribute('aria-label', `Copy: ${el.textContent}`);
-    b.onclick = async () => {
-      try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select & copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
-    };
-    el.closest('pre').appendChild(b);
-  });
+window.wfFallback = function () {
+  var ns = document.getElementById('fallback');
+  if (!ns) return;
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'site.css'; document.head.appendChild(css);
+  var box = document.createElement('div'); box.innerHTML = ns.textContent;
+  ns.replaceWith.apply(ns, Array.prototype.slice.call(box.childNodes));
+};
 </script>
+<script type="module">import('./main.js').catch(function (e) { console.error(e); window.wfFallback(); });</script>
 </body>
 </html>
