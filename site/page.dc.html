@@ -84,6 +84,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wh-bar button.wx{width:30px;height:30px;padding:0;justify-content:center;background:rgba(255,255,255,.1)}
 .wh-bar kbd{font:10px "JetBrains Mono",monospace;opacity:.6}
 .wh-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.wh-bar .agico{position:relative;display:inline-flex}.wh-bar .agico .wh-dot{position:absolute;right:-3px;bottom:-2px;box-shadow:0 0 0 2px #1B1F4B}
 .wh-dot.listen{background:#9BD3A4}.wh-dot.wait{background:#A5B4FC}
 .wh-count{background:#5850EC;color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px}
 .wh-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;background:#5850EC;color:#fff;padding:6px 14px;border-radius:16px;font:500 12px Inter,sans-serif;white-space:nowrap}
@@ -597,9 +598,9 @@ button{font-family:inherit;cursor:pointer;color:inherit}
                   <span class="sep"></span>
                   <button class="{{ tbBrowseCls }}" onClick="{{ browse }}" aria-label="Browse" data-tip="Browse"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"></path></svg><span class="lbl">Browse</span></button>
                   <button class="{{ tbCommentCls }}" onClick="{{ toggleCmode }}" aria-label="Comment (C)" data-tip="Comment   C"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span class="lbl">Comment</span> <kbd>C</kbd></button>
-                  <button class="ico" onClick="{{ toggleThreads }}" aria-label="Threads (T)" data-tip="Threads   T"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="lbl">Threads</span><sc-if value="{{ openCount }}" hint-placeholder-val="{{ true }}"><span class="wh-count">{{ openCount }}</span></sc-if><kbd>T</kbd></button>
+                  <button class="{{ tbThreadsCls }}" onClick="{{ toggleThreads }}" aria-label="Threads (T)" data-tip="Threads   T"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="lbl">Threads</span><sc-if value="{{ openCount }}" hint-placeholder-val="{{ true }}"><span class="wh-count">{{ openCount }}</span></sc-if><kbd>T</kbd></button>
                   <span class="sep hide-sm"></span>
-                  <button class="{{ agentCls }}" onClick="{{ agentClick }}" aria-label="{{ agentLabel }}" data-tip="{{ agentTip }}"><sc-if value="{{ agentRun }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if><sc-if value="{{ agentIdle }}" hint-placeholder-val="{{ true }}"><span class="{{ agentDot }}"></span></sc-if><span class="lbl">{{ agentLabel }}</span></button>
+                  <button class="{{ agentCls }}" onClick="{{ agentClick }}" aria-label="{{ agentLabel }}" data-tip="{{ agentTip }}"><sc-if value="{{ agentRun }}" hint-placeholder-val="{{ false }}"><span class="spin"></span></sc-if><sc-if value="{{ agentIdle }}" hint-placeholder-val="{{ true }}"><span class="agico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14v10.5H5zM12 8.5V5M12 3.5h.01M9 13h.01M15 13h.01M9.5 16h5M3 12.5v3M21 12.5v3"></path></svg><span class="{{ agentDot }}"></span></span></sc-if><span class="lbl">{{ agentLabel }}</span></button>
                   <button class="ico" onClick="{{ toggleMore }}" aria-label="More" data-tip="More" aria-expanded="{{ moreStr }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
                   <button class="wx" onClick="{{ mHide }}" aria-label="Minimise toolbar (H)" data-tip="Minimise   H"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
                 </div>
@@ -972,7 +973,7 @@ class Component extends DCLogic {
     var inApp = st.built === 'done' && st.step > 1 && st.step < LAST;
     if (inApp && (k === 'u' || k === 'U')) { this.setState({ switcher: !st.switcher, threads: false, moreOpen: false, barMin: false }); return; }
     if (inApp && (k === 'c' || k === 'C')) { if (st.comment === 'none') this.setState({ cmode: !st.cmode, switcher: false, threads: false, moreOpen: false }); return; }
-    if (inApp && (k === 't' || k === 'T')) { this.setState({ threads: !st.threads, switcher: false, moreOpen: false }); return; }
+    if (inApp && (k === 't' || k === 'T')) { this.setState(!st.threads && st.comment === 'none' ? { threads: true, cmode: false, switcher: false, moreOpen: false } : { threads: !st.threads, switcher: false, moreOpen: false }); return; }
     if (inApp && (k === 'h' || k === 'H')) { this.setState({ barMin: !st.barMin, switcher: false, moreOpen: false }); return; }
     if (k === 'Escape') { this.setState({ switcher: false, threads: false, moreOpen: false, cmode: st.comment === 'composing' ? st.cmode : false, comment: st.comment === 'composing' ? 'none' : st.comment }); return; }
     if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); this.go(st.step + 1); }
@@ -1276,8 +1277,8 @@ class Component extends DCLogic {
       toggleSwitcher: function () { self.setState({ switcher: !self.state.switcher, threads: false, moreOpen: false, uOpen: '' }); },
       browse: function () { self.setState({ cmode: false, comment: self.state.comment === 'composing' ? 'none' : self.state.comment }); },
       toggleCmode: function () { if (self.state.comment === 'none') self.setState({ cmode: !self.state.cmode, switcher: false, threads: false, moreOpen: false }); },
-      toggleThreads: function () { self.setState({ threads: !self.state.threads, switcher: false, moreOpen: false }); },
-      tbBrowseCls: st.cmode ? 'ico' : 'ico on ink', tbCommentCls: st.cmode ? 'ico on' : 'ico',
+      toggleThreads: function () { var o = !self.state.threads; self.setState(o && self.state.comment === 'none' ? { threads: true, cmode: false, switcher: false, moreOpen: false } : { threads: o, switcher: false, moreOpen: false }); },
+      tbBrowseCls: st.cmode || st.threads ? 'ico' : 'ico on ink', tbCommentCls: st.cmode ? 'ico on' : 'ico', tbThreadsCls: st.threads ? 'ico on ink' : 'ico',
       openCount: cnt.active ? String(cnt.active) : '',
       agentRun: agentRun, agentIdle: !agentRun, agentDot: 'wh-dot listen',
       agentCls: 'agent' + (agentRun ? ' busy' : ' ico'),
