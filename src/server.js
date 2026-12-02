@@ -299,7 +299,7 @@ export async function serve({ root, port = 4321, open = false, library = false, 
   // Say so in the terminal too when a newer version is out (the browser shows a banner).
   // Runs inside the promise so a broken config.json can't stop the server from starting.
   Promise.resolve().then(() => updateInfo({ config: root ? loadConfig(root) : {} })).then((u) => {
-    if (u.available) log(`  ★ Wireframe ${u.latest} is available (you have ${u.current}). In Claude Code, type: /sketch update\n`);
+    if (u.available) log(`  ★ Wireframe ${u.latest} is available (you have ${u.current}). In Claude Code, type: /wireframe:update\n`);
   }).catch(() => {});
 
   const stop = () => {

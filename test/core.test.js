@@ -179,7 +179,7 @@ test('wf update --notify: a session-start notice only when a newer version is ou
   const run = (cache) => new Promise((resolve, reject) => execFile(process.execPath, [WF, 'update', '--notify'], { encoding: 'utf8', env: { ...process.env, CI: '', WF_NO_UPDATE_CHECK: '', WF_UPDATE_URL: `http://127.0.0.1:${srv.address().port}/CHANGELOG.md`, WF_UPDATE_CACHE: path.join(tmp(), cache) } }, (err, out) => (err ? reject(err) : resolve(out))));
   try {
     const out = JSON.parse(await run('a.json'));
-    assert.match(out.systemMessage, /Wireframe 99\.0\.0 is available .*\/sketch update/);
+    assert.match(out.systemMessage, /Wireframe 99\.0\.0 is available .*\/wireframe:update/);
     assert.equal(out.hookSpecificOutput.hookEventName, 'SessionStart');
     assert.match(out.hookSpecificOutput.additionalContext, /99\.0\.0: Shiny\. New/);
     body.text = '## 0.0.1\n- Old\n';

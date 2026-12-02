@@ -50,14 +50,9 @@ A code repository means the nearest folder above with `.git`, holding app code. 
 
 ## 2b. Update
 
-When a new version is out, Claude Code shows a one-line notice as a session starts, and prototypes show a banner. Both tell people to type `/sketch update`. If that notice is in this session and the person uses /sketch for anything else, mention it once in one line and offer to update before you start.
+When a new version is out, Claude Code shows a one-line notice as a session starts, and prototypes show a banner. Both tell people to type `/wireframe:update`. If that notice is in this session and the person uses /sketch for anything else, mention it once in one line and offer to update before you start.
 
-1. Run `wf update`. It checks GitHub, prints what changed, and runs `claude plugin marketplace update dobrinov` and `claude plugin update wireframe@dobrinov`.
-2. If it says Wireframe is already the latest, say so in one line. If it could not reach GitHub, say that and stop.
-3. If a step fails, tell the person to type `/plugin`, open **Installed → wireframe** and choose **Update**.
-4. After it updates, summarise the new version's changes in two or three plain lines, then say: "Restart Claude Code (quit and open it again) so the new version loads. Your prototypes switch over the next time you open them with /sketch."
-
-You keep running the old version until the restart, so don't start building with it after an update. Running prototype servers from an older version are replaced automatically by `wf serve`, and open browser tabs reload by themselves (tabs opened on 0.1.0 don't: ask the user to refresh them once).
+To update (when asked here, e.g. `/sketch update`), read `KIT/skills/update/SKILL.md` and follow its **Update** steps.
 
 ## 3. New prototype
 

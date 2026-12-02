@@ -477,7 +477,7 @@ async function notifyUpdate() {
   try {
     const u = await updateInfo();
     if (!u.available) return;
-    const msg = `Wireframe ${u.latest} is available (you have ${u.current}). Type /sketch update to get it.`;
+    const msg = `Wireframe ${u.latest} is available (you have ${u.current}). Type /wireframe:update to get it.`;
     const what = u.news.slice(0, 3).map((r) => `${r.version}: ${r.changes.map(plain).join(' ')}`).join('\n');
     console.log(JSON.stringify({
       systemMessage: msg,
@@ -517,7 +517,7 @@ async function cmdUpdate(flags) {
   u.news.forEach(printRelease);
   const claude = which('claude');
   if (flags.check || !claude) {
-    console.log(`To update, in Claude Code type: /sketch update\nOr in a terminal:\n${UPDATE_COMMANDS.map((c) => `  ${c}`).join('\n')}`);
+    console.log(`To update, in Claude Code type: /wireframe:update\nOr in a terminal:\n${UPDATE_COMMANDS.map((c) => `  ${c}`).join('\n')}`);
     return;
   }
   for (const cmd of UPDATE_COMMANDS) {
