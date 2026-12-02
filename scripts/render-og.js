@@ -37,6 +37,6 @@ function shot(html, out, w, h) {
 
 shot(pathToFileURL(path.join(root, 'scripts', 'og-card.html')).href, path.join(root, 'site', 'og.png'), 1200, 630);
 
-const icon = `data:text/html,${encodeURIComponent(`<html><body style="margin:0;width:180px;height:180px;background:#F7F6F2;display:grid;place-items:center">
-${fs.readFileSync(path.join(root, 'site', 'logo.svg'), 'utf8').replace('<svg ', '<svg width="132" height="132" ')}</body></html>`)}`;
+const icon = `data:text/html,${encodeURIComponent(`<html><body style="margin:0;width:180px;height:180px;background:#10141d">
+${fs.readFileSync(path.join(root, 'site', 'logo.svg'), 'utf8').replace('<svg ', '<svg width="180" height="180" style="display:block" ').replace('rx="14"', 'rx="0"')}</body></html>`)}`;
 shot(icon, path.join(root, 'site', 'apple-touch-icon.png'), 180, 180);

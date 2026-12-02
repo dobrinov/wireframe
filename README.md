@@ -1,4 +1,4 @@
-<img src="site/logo.svg" width="56" alt="Wireframe logo: the letter w in square brackets">
+<img src="site/logo.svg" width="56" alt="Wireframe logo: a screen layout of header, sidebar and content blocks">
 
 # Wireframe: agentic LoFi wireframing for Claude Code
 
