@@ -56,109 +56,104 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .hl{outline:3px solid #F5C518;outline-offset:-3px;animation:hlp 1.8s ease-out infinite}
 @keyframes hlp{0%{box-shadow:inset 0 0 0 0 rgba(245,197,24,.55)}70%{box-shadow:inset 0 0 0 14px rgba(245,197,24,0)}100%{box-shadow:inset 0 0 0 0 rgba(245,197,24,0)}}
 /* ---- Wireframe harness: copied from lib/harness.js (the real tool is the source of truth) ---- */
-.wh{font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1C1C1A;text-align:left;white-space:normal;cursor:auto}
+.wh{font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#F1F2FF;text-align:left;white-space:normal;cursor:auto}
 .wh *,.wh-barwrap *{box-sizing:border-box}
 .wh-barwrap{position:absolute;right:16px;bottom:16px;z-index:13;max-width:calc(100% - 24px);transition:opacity .3s,visibility .3s}
 .uchip{border:1px solid #6B6A64;background:transparent;color:#F7F6F2;border-radius:999px;padding:2px 9px;font:600 12px "JetBrains Mono",monospace}.uchip:hover{border-color:#F7F6F2}.uchip.on{background:#F7F6F2;color:#1C1C1A;border-color:#F7F6F2}
 .wh-barwrap.off{opacity:0;visibility:hidden;pointer-events:none}
-.wh-bar{display:flex;align-items:center;gap:4px;background:#1C1C1A;color:#fff;border-radius:26px;padding:5px;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap;overflow:hidden}
+.wh-bar{display:flex;align-items:center;gap:4px;background:#1B1F4B;border:1px solid #5A62A8;color:#fff;border-radius:26px;padding:5px;box-shadow:0 6px 20px rgba(6,8,32,.35);white-space:nowrap;overflow:hidden}
 .wh-bar .grip{display:inline-flex;align-items:center;gap:2px;padding:0 6px 0 2px;color:#fff;cursor:grab}
 .wh-bar .grip .dots{color:rgba(255,255,255,.5)}
 .wh-bar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:20px;font:500 13px Inter,system-ui,sans-serif;white-space:nowrap;color:#fff}
 .wh-bar button:hover{background:rgba(255,255,255,.12)}
 .wh-bar button:focus-visible{outline:2px solid #8FB0F5;outline-offset:1px}
-.wh-bar button.on{background:#fff;color:#C2410C}
-.wh-bar button.on.ink{color:#1C1C1A}
+.wh-bar button.on{background:#F1F2FF;color:#D9480F}
+.wh-bar button.on.ink{color:#1B1F4B}
 .wh-bar button.user{padding-left:4px;border:1.5px solid rgba(255,255,255,.35)}
-.wh-bar button.user.open{background:#fff;color:#1C1C1A;border-color:#fff}
+.wh-bar button.user.open{background:#F1F2FF;color:#1B1F4B;border-color:#F1F2FF}
 .wh-bar button.user.open svg{transform:rotate(180deg)}
-.wh-bar .av{width:24px;height:24px;border-radius:50%;background:#2B59C3;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.wh-bar .av{width:24px;height:24px;border-radius:50%;background:#4A6FE8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
 .wh-bar .sep{width:1px;height:20px;background:rgba(255,255,255,.2);margin:0 2px;flex:none}
 .wh-bar button.agent{font-size:12px;opacity:.92}
-.wh-bar button.agent.busy{background:#2B59C3;opacity:1}
+.wh-bar button.agent.busy{background:#4A6FE8;opacity:1}
 .wh-bar button.wx{width:30px;height:30px;padding:0;justify-content:center;background:rgba(255,255,255,.1)}
 .wh-bar kbd{font:10px "JetBrains Mono",monospace;opacity:.6}
 .wh-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .wh-dot.listen{background:#9BD3A4}.wh-dot.wait{background:#F0A47A}
-.wh-count{background:#C2410C;color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px}
-.wh-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;background:#C2410C;color:#fff;padding:6px 14px;border-radius:16px;font:500 12px Inter,sans-serif;white-space:nowrap}
-.wh-toast{position:absolute;z-index:15;left:50%;top:52px;transform:translateX(-50%);background:#2B59C3;color:#fff;padding:10px 14px;border-radius:8px;font:13px/1.45 Inter,sans-serif;max-width:min(520px,92%);white-space:normal}
-.wh-hl{position:absolute;inset:-2px;z-index:4;pointer-events:none;border:2px dashed #C2410C;border-radius:4px;background:rgba(194,65,12,.06)}
-.wh-hl .tag{position:absolute;top:-20px;left:-2px;background:#C2410C;color:#fff;font:10px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;white-space:nowrap}
-.wh-pin{all:unset;position:absolute;z-index:5;width:28px;height:28px;border-radius:50% 50% 50% 0;background:#C2410C;color:#fff;font:700 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.25);transform:translate(-4px,-24px);box-sizing:border-box;cursor:pointer}
-.wh-pin.queued,.wh-pin.working{background:#2B59C3}
+.wh-count{background:#D9480F;color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px}
+.wh-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;background:#D9480F;color:#fff;padding:6px 14px;border-radius:16px;font:500 12px Inter,sans-serif;white-space:nowrap}
+.wh-toast{position:absolute;z-index:15;left:50%;top:52px;transform:translateX(-50%);background:#4A6FE8;color:#fff;padding:10px 14px;border-radius:8px;font:13px/1.45 Inter,sans-serif;max-width:min(520px,92%);white-space:normal}
+.wh-hl{position:absolute;inset:-2px;z-index:4;pointer-events:none;border:2px dashed #D9480F;border-radius:4px;background:rgba(194,65,12,.06)}
+.wh-hl .tag{position:absolute;top:-20px;left:-2px;background:#D9480F;color:#fff;font:10px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.wh-pin{all:unset;position:absolute;z-index:5;width:28px;height:28px;border-radius:50% 50% 50% 0;background:#D9480F;color:#fff;font:700 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.25);transform:translate(-4px,-24px);box-sizing:border-box;cursor:pointer}
+.wh-pin.queued,.wh-pin.working{background:#4A6FE8}
 .wh-pin.working{animation:ring 1.6s ease-out infinite}.wh-pin.working svg{animation:spin 1.4s linear infinite}
-.wh-pin.resolved{background:#fff;color:#55554F;border-color:#8A887F}
-.wh-pin:focus-visible{outline:2px solid #1C1C1A}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(43,89,195,.55)}100%{box-shadow:0 0 0 12px rgba(43,89,195,0)}}
-.wh-card{position:absolute;z-index:12;width:380px;background:#fff;border:1.5px solid #1C1C1A;border-radius:12px;box-shadow:6px 6px 0 #C2410C;padding:14px;display:flex;flex-direction:column;gap:10px}
-.wh-card.thread{box-shadow:6px 6px 0 #D6D4CC}
+.wh-pin.resolved{background:#232860;color:#A9AFE0;border-color:#5A62A8}
+.wh-pin:focus-visible{outline:2px solid #4A6FE8}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(74,111,232,.55)}100%{box-shadow:0 0 0 12px rgba(74,111,232,0)}}
+.wh-card{position:absolute;z-index:12;width:380px;background:#232860;border:1px solid #5A62A8;border-radius:12px;box-shadow:0 12px 32px rgba(6,8,32,.5);border-color:#FF7A3D;padding:14px;display:flex;flex-direction:column;gap:10px}
+.wh-card.thread{border-color:#5A62A8}
 .wh .chips{display:flex;flex-wrap:wrap;gap:6px}
-.wh .chip{background:#EFEDE6;color:#3A3A36;border-radius:4px;padding:2px 6px;font:11px "JetBrains Mono",monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wh .chip.as{background:#EAF0FB;color:#1E3F8A}
+.wh .chip{background:#2E3474;color:#CDD1F2;border-radius:4px;padding:2px 6px;font:11px "JetBrains Mono",monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wh .chip.as{background:rgba(127,162,255,.16);color:#BFD0FF}
 .wh .lbl{font-weight:600;font-size:13px}
-.wh textarea{font:14px/1.45 Inter,system-ui,sans-serif;width:100%;min-height:76px;resize:vertical;border:1.5px solid #8A887F;border-radius:8px;padding:10px;color:#1C1C1A;background:#fff;user-select:text;margin:0}
-.wh textarea:focus{outline:none;border:2px solid #C2410C}
-.wh .send{display:flex;align-items:center;gap:10px;background:#EAF0FB;border-radius:8px;padding:10px 12px;cursor:pointer}
-.wh .send input{width:18px;height:18px;accent-color:#2B59C3;margin:0;flex:none}
-.wh .send b{color:#1E3F8A;display:block}.wh .send > span{display:block}.wh .send small{display:block;font-size:12px;color:#3A3A36}
+.wh textarea{font:14px/1.45 Inter,system-ui,sans-serif;width:100%;min-height:76px;resize:vertical;border:1.5px solid #5A62A8;border-radius:8px;padding:10px;color:#F1F2FF;background:#1B1F4B;user-select:text;margin:0}
+.wh textarea:focus{outline:none;border:2px solid #D9480F}
+.wh .send{display:flex;align-items:center;gap:10px;background:rgba(127,162,255,.16);border-radius:8px;padding:10px 12px;cursor:pointer}
+.wh .send input{width:18px;height:18px;accent-color:#4A6FE8;margin:0;flex:none}
+.wh .send b{color:#BFD0FF;display:block}.wh .send > span{display:block}.wh .send small{display:block;font-size:12px;color:#CDD1F2}
 .wh .row{display:flex;align-items:center;gap:8px}.wh .row.between{justify-content:space-between}
-.wh .wbtn{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid #1C1C1A;border-radius:6px;padding:6px 12px;font:500 13px Inter,system-ui,sans-serif;display:inline-flex;gap:6px;align-items:center;color:#1C1C1A;background:#fff}
-.wh .wbtn.pri{background:#1C1C1A;color:#fff}.wh .wbtn.agent{background:#2B59C3;border-color:#2B59C3;color:#fff}.wh .wbtn.ghost{border-color:transparent;text-decoration:underline;padding:6px 4px;background:transparent}
-.wh .wbtn:focus-visible,.wh .lnk:focus-visible{outline:2px solid #2B59C3;outline-offset:2px}
-.wh .x{all:unset;cursor:pointer;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.wh .x:hover{background:#EFEDE6}
-.wh .status{font:11px "JetBrains Mono",monospace;border-radius:4px;padding:1px 6px;background:#EFEDE6}
-.wh .status.working,.wh .status.queued{background:#EAF0FB;color:#1E3F8A}.wh .status.open{background:#FBEDE6;color:#8A2E08}
+.wh .wbtn{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #5A62A8;border-radius:6px;padding:6px 12px;font:500 13px Inter,system-ui,sans-serif;display:inline-flex;gap:6px;align-items:center;color:#F1F2FF;background:#232860}
+.wh .wbtn.pri{background:#FF7A3D;border-color:#FF7A3D;color:#1B1F4B;font-weight:600}.wh .wbtn.agent{background:#4A6FE8;border-color:#4A6FE8;color:#fff}.wh .wbtn.ghost{border-color:transparent;text-decoration:underline;padding:6px 4px;background:transparent}
+.wh .wbtn:focus-visible,.wh .lnk:focus-visible{outline:2px solid #7FA2FF;outline-offset:2px}
+.wh .x{all:unset;cursor:pointer;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.wh .x:hover{background:#2E3474}
+.wh .status{font:11px "JetBrains Mono",monospace;border-radius:4px;padding:1px 6px;background:#2E3474}
+.wh .status.working,.wh .status.queued{background:rgba(127,162,255,.16);color:#BFD0FF}.wh .status.open{background:rgba(255,122,61,.16);color:#FFB58F}
 .wh .msg{font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.wh .reply{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;background:#EFEDE6;overflow-wrap:anywhere}
-.wh .reply.agent{background:#EAF0FB}.wh .reply b{color:#1C1C1A}.wh .reply.agent b{color:#1E3F8A}
-.wh .meta{font-size:12px;color:#55554F}
+.wh .reply{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;background:#2E3474;overflow-wrap:anywhere}
+.wh .reply.agent{background:rgba(127,162,255,.16)}.wh .reply b{color:#F1F2FF}.wh .reply.agent b{color:#BFD0FF}
+.wh .meta{font-size:12px;color:#A9AFE0}
 .wh .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11px}
-.wh .act{border:1.5px solid #2B59C3;background:#EAF0FB;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#1E3F8A;font-size:13px}
+.wh .act{border:1.5px solid #7FA2FF;background:rgba(127,162,255,.16);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;color:#BFD0FF;font-size:13px}
 .wh .act.wait{border-style:dashed}
-.wh .act.done{border-color:#D6D4CC;background:#F7F6F2;color:#3A3A36}
+.wh .act.done{border-color:#3D4488;background:#1B1F4B;color:#CDD1F2}
 .wh .act .ahead{display:flex;align-items:center;gap:8px;font-weight:600}
 .wh .act .ahead .t{margin-left:auto;font:500 11px "JetBrains Mono",monospace}
-.wh .act .where{font-size:12px;color:#3A3A36;line-height:1.4}.wh .act .where code{font:11px "JetBrains Mono",monospace;background:rgba(255,255,255,.7);padding:0 4px;border-radius:3px}
-.wh .act ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;font:11.5px/1.45 "JetBrains Mono",monospace;color:#3A3A36}
-.wh .act ol li{display:flex;gap:8px}.wh .act ol li .at{color:#55554F;flex:none}.wh .act ol li:last-child{color:#1E3F8A;font-weight:600}
-.wh .act.done ol li:last-child{color:#3A3A36;font-weight:400}
+.wh .act .where{font-size:12px;color:#CDD1F2;line-height:1.4}.wh .act .where code{font:11px "JetBrains Mono",monospace;background:rgba(255,255,255,.1);padding:0 4px;border-radius:3px}
+.wh .act ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;font:11.5px/1.45 "JetBrains Mono",monospace;color:#CDD1F2}
+.wh .act ol li{display:flex;gap:8px}.wh .act ol li .at{color:#A9AFE0;flex:none}.wh .act ol li:last-child{color:#BFD0FF;font-weight:600}
+.wh .act.done ol li:last-child{color:#CDD1F2;font-weight:400}
 .wh .act summary{cursor:pointer;font-size:12px}
-.wh-umenu{position:absolute;left:43px;bottom:calc(100% + 10px);width:400px;max-width:calc(100vw - 48px);max-height:min(560px,calc(100dvh - 250px));background:#fff;border:1.5px solid #1C1C1A;border-radius:12px;box-shadow:4px 4px 0 #D6D4CC;display:flex;flex-direction:column}
-.wh-umenu .caret{position:absolute;left:26px;bottom:-7.5px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-right:1.5px solid #1C1C1A;border-bottom:1.5px solid #1C1C1A}
-.wh-umenu .uh{padding:12px 14px 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.wh-umenu .uh b{font-size:13px}.wh-umenu .uh .n{font:11px "JetBrains Mono",monospace;color:#55554F}
+.wh-umenu{position:absolute;left:43px;bottom:calc(100% + 10px);width:400px;max-width:calc(100vw - 48px);max-height:min(560px,calc(100dvh - 250px));background:#232860;border:1px solid #5A62A8;border-radius:12px;box-shadow:0 12px 32px rgba(6,8,32,.5);display:flex;flex-direction:column}
+.wh-umenu .caret{position:absolute;left:26px;bottom:-7px;width:12px;height:12px;background:#1B1F4B;transform:rotate(45deg);border-right:1px solid #5A62A8;border-bottom:1px solid #5A62A8}
+.wh-umenu .uh{padding:12px 14px 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.wh-umenu .uh b{font-size:13px}.wh-umenu .uh .n{font:11px "JetBrains Mono",monospace;color:#A9AFE0}
 .wh-umenu .ul{padding:0 6px 6px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0}
-.wh .urow{border-radius:8px}.wh .urow:hover,.wh .urow:focus-within,.wh .urow.open{background:#F1EFE9}
-.wh .urow .r{display:flex;align-items:center;gap:4px;padding-right:4px}
-.wh .urow .um{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
-.wh .urow .um:focus-visible,.wh .urow .ux:focus-visible{outline:2px solid #2B59C3;outline-offset:-2px}
-.wh .urow .uav{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EFEDE6;border:1.5px solid #8A887F}
-.wh .urow.me .uav{background:#2B59C3;border-color:#2B59C3;color:#fff}
-.wh .urow .t{flex:1;min-width:0;display:flex;flex-direction:column}.wh .urow .t b{font-size:14px}.wh .urow .t .tl2{font-size:12px;color:#55554F}
+.wh .urow{border-radius:8px}.wh .urow:hover,.wh .urow:focus-within{background:#2E3474}
+.wh .urow .um{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
+.wh .urow .um:focus-visible{outline:2px solid #7FA2FF;outline-offset:-2px}
+.wh .urow .uav{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2E3474;border:1.5px solid #5A62A8}
+.wh .urow.me .uav{background:#4A6FE8;border-color:#4A6FE8;color:#fff}
+.wh .urow .t{flex:1;min-width:0;display:flex;flex-direction:column}.wh .urow .t b{font-size:14px}.wh .urow .t .tl2{font-size:12px;color:#A9AFE0}
 .wh .urow .t b,.wh .urow .t .tl2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wh .urow .go{display:none;font-size:12px;font-weight:600;color:#fff;background:#1C1C1A;border-radius:6px;padding:6px 10px;white-space:nowrap}
-.wh .urow:not(.me):hover .go,.wh .urow:not(.me):focus-within .go{display:inline-flex}
-.wh .cur{font:10px "JetBrains Mono",monospace;color:#1E3F8A;background:#EAF0FB;border-radius:4px;padding:1px 5px}
-.wh .urow .ux{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3A3A36}
-.wh .urow .ux:hover,.wh .urow.open .ux{background:#E4E2DA}.wh .urow.open .ux svg{transform:rotate(180deg)}
-.wh .urow .det{padding:0 12px 12px 50px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45}
-.wh .urow .det .mono{color:#55554F}
-.wh .urow .tags{display:flex;flex-wrap:wrap;gap:6px}
-.wh .urow .tag{font-size:12px;color:#3A3A36;border:1px solid #D6D4CC;background:#fff;border-radius:12px;padding:3px 9px}.wh .urow .tag b{font-weight:600;color:#1C1C1A}
-.wh .k{font:500 10.5px "JetBrains Mono",monospace;color:#55554F;letter-spacing:.06em;text-transform:uppercase}
-.wh-umenu .uf{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid #D6D4CC;background:#F7F6F2;border-radius:0 0 11px 11px;font:11px "JetBrains Mono",monospace;color:#55554F}
-.wh-panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);z-index:14;background:#fff;border-left:1.5px solid #1C1C1A;display:flex;flex-direction:column}
-.wh .phead{padding:16px 18px;border-bottom:1px solid #D6D4CC;display:flex;align-items:center;gap:10px}.wh .phead h2{margin:0;font:600 18px "Space Grotesk",Inter,sans-serif;flex:1}
-.wh .psearch{padding:10px 18px 0}.wh .psearch input{all:unset;box-sizing:border-box;width:100%;border:1.5px solid #D6D4CC;border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;user-select:text}.wh .psearch input:focus{border-color:#1C1C1A}
-.wh .pfilter{display:flex;gap:6px;padding:10px 18px;border-bottom:1px solid #D6D4CC;flex-wrap:wrap}
-.wh .pfilter button{all:unset;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid #D6D4CC}.wh .pfilter button.on{background:#1C1C1A;color:#fff;border-color:#1C1C1A}
+.wh .cur{font:10px "JetBrains Mono",monospace;color:#BFD0FF;background:rgba(127,162,255,.16);border-radius:4px;padding:1px 5px}
+.wh-utip{position:absolute;left:calc(100% + 12px);width:300px;padding:12px 14px;background:#232860;border:1px solid #5A62A8;border-radius:10px;box-shadow:0 12px 32px rgba(6,8,32,.5);display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45;pointer-events:none;z-index:1}
+.wh-utip .mono{color:#A9AFE0}
+.wh-utip .tags{display:flex;flex-wrap:wrap;gap:6px}
+.wh-utip .tag{font-size:12px;color:#CDD1F2;border:1px solid #3D4488;background:#1B1F4B;border-radius:12px;padding:3px 9px}.wh-utip .tag b{font-weight:600;color:#F1F2FF}
+.wh .k{font:500 10.5px "JetBrains Mono",monospace;color:#A9AFE0;letter-spacing:.06em;text-transform:uppercase}
+.wh-umenu .uf{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid #3D4488;background:#1B1F4B;border-radius:0 0 11px 11px;font:11px "JetBrains Mono",monospace;color:#A9AFE0}
+.wh-panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);z-index:14;background:#232860;border-left:1px solid #5A62A8;display:flex;flex-direction:column}
+.wh .phead{padding:16px 18px;border-bottom:1px solid #3D4488;display:flex;align-items:center;gap:10px}.wh .phead h2{margin:0;font:600 18px "Space Grotesk",Inter,sans-serif;flex:1}
+.wh .psearch{padding:10px 18px 0}.wh .psearch input{all:unset;box-sizing:border-box;width:100%;border:1.5px solid #3D4488;border-radius:8px;padding:7px 10px;font-size:13px;background:#232860;user-select:text}.wh .psearch input:focus{border-color:#7FA2FF}
+.wh .pfilter{display:flex;gap:6px;padding:10px 18px;border-bottom:1px solid #3D4488;flex-wrap:wrap}
+.wh .pfilter button{all:unset;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid #3D4488}.wh .pfilter button.on{background:#F1F2FF;color:#1B1F4B;border-color:#F1F2FF}
 .wh .plist{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
-.wh .pc{border:1.5px solid #D6D4CC;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.wh .pc:hover{border-color:#8A887F}
-.wh .pc .when{font:10px "JetBrains Mono",monospace;color:#55554F;margin-left:6px;font-weight:400}
-.wh .pc .acts{display:flex;gap:12px;flex-wrap:wrap}.wh .lnk{all:unset;cursor:pointer;font-size:12px;text-decoration:underline;color:#3A3A36}
-.wh .empty{color:#55554F;text-align:center;padding:40px 10px}
-.wh-menu{position:absolute;right:40px;bottom:calc(100% + 8px);background:#fff;border:1.5px solid #1C1C1A;border-radius:8px;padding:4px 0;min-width:240px;box-shadow:4px 4px 0 #D6D4CC}
-.wh-menu button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:8px 12px;font-size:13px}.wh-menu button:hover,.wh-menu button:focus-visible{background:#EFEDE6}
+.wh .pc{border:1.5px solid #3D4488;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.wh .pc:hover{border-color:#5A62A8}
+.wh .pc .when{font:10px "JetBrains Mono",monospace;color:#A9AFE0;margin-left:6px;font-weight:400}
+.wh .pc .acts{display:flex;gap:12px;flex-wrap:wrap}.wh .lnk{all:unset;cursor:pointer;font-size:12px;text-decoration:underline;color:#CDD1F2}
+.wh .empty{color:#A9AFE0;text-align:center;padding:40px 10px}
+.wh-menu{position:absolute;right:40px;bottom:calc(100% + 8px);background:#232860;border:1px solid #5A62A8;border-radius:8px;padding:4px 0;min-width:240px;box-shadow:0 12px 32px rgba(6,8,32,.5)}
+.wh-menu button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:8px 12px;font-size:13px}.wh-menu button:hover,.wh-menu button:focus-visible{background:#2E3474}
 /* ---- wf component library page (lib/library.html) ---- */
 .lb-cat{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;font-size:14px}
 .lb-cat .n{font:11px "JetBrains Mono",monospace;color:#55554F}
@@ -197,6 +192,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .wh-umenu,.wh-menu{bottom:auto !important;top:calc(100% + 10px)}
 .wh-umenu{left:auto !important;right:0;max-height:calc(100dvh - 330px)}
 .wh-umenu .caret{left:auto !important;right:calc(100% - 330px)}
+.wh-utip{display:none !important}
 .wh-umenu .caret{bottom:auto;top:-7.5px;border:0;border-left:1.5px solid #1C1C1A;border-top:1.5px solid #1C1C1A}
 .wh-hint{top:58px}.wh-toast{top:96px}
 .coach.compact .cb{display:none !important}
@@ -348,7 +344,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
                 <label class="lbl" for="wf-c-text">Comment on “12 EXIT”</label>
                 <textarea id="wf-c-text" value="{{ cmText }}" onChange="{{ onCmText }}" placeholder="What should change here? Paste a screenshot with ⌘V"></textarea>
                 <label class="send"><input type="checkbox" checked="{{ toAgent }}" onChange="{{ toggleToAgent }}"><span><b>Send to coding agent</b><small>Claude Code on this computer picks it up now</small></span></label>
-                <div class="row between"><span class="mono" style="color: #55554F">⌘↵ to post</span><div class="row"><button class="wbtn" onClick="{{ cancelComment }}">Cancel</button><button class="{{ postCls }}" onClick="{{ sendComment }}"><sc-if value="{{ toAgent }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"></path></svg></sc-if>{{ postLabel }}</button></div></div>
+                <div class="row between"><span class="mono" style="color: #A9AFE0">⌘↵ to post</span><div class="row"><button class="wbtn" onClick="{{ cancelComment }}">Cancel</button><button class="{{ postCls }}" onClick="{{ sendComment }}"><sc-if value="{{ toAgent }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"></path></svg></sc-if>{{ postLabel }}</button></div></div>
               </div>
             </sc-if>
 
@@ -536,7 +532,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
                 <div class="plist">
                   <sc-for list="{{ thList }}" as="th" hint-placeholder-count="4">
                     <div class="pc">
-                      <div class="row between"><span class="row"><b>#{{ th.n }}</b><span class="mono" style="color: #55554F">{{ th.screen }}</span></span><span class="{{ th.stCls }}">{{ th.st }}</span></div>
+                      <div class="row between"><span class="row"><b>#{{ th.n }}</b><span class="mono" style="color: #A9AFE0">{{ th.screen }}</span></span><span class="{{ th.stCls }}">{{ th.st }}</span></div>
                       <div style="font-size: 14px"><b>{{ th.who }}</b><span class="when">{{ th.when }}</span><br>{{ th.text }}</div>
                       <sc-for list="{{ th.replies }}" as="rp" hint-placeholder-count="1"><div class="{{ rp.cls }}"><b>{{ rp.by }}</b><span class="when">{{ rp.when }}</span><br>{{ rp.body }}</div></sc-for>
                       <sc-if value="{{ th.working }}" hint-placeholder-val="{{ false }}"><div class="act"><div class="ahead"><span class="spin"></span>Claude Code is working on this<span class="t">{{ agentClock }}</span></div></div></sc-if>
@@ -555,25 +551,22 @@ button{font-family:inherit;cursor:pointer;color:inherit}
                 <div class="wh wh-umenu" role="menu" aria-label="Sign in as" onWheel="{{ stop }}">
                   <span class="caret"></span>
                   <div class="uh"><b>Sign in as</b><span class="n">6 seeded users</span></div>
-                  <div class="ul">
+                  <div class="ul" onMouseLeave="{{ unhover }}">
                     <sc-for list="{{ users }}" as="u" hint-placeholder-count="6">
-                      <div class="{{ u.rowCls }}">
-                        <div class="r">
-                          <button class="um" role="menuitem" onClick="{{ u.pick }}" aria-label="{{ u.aria }}"><span class="uav">{{ u.id }}</span><span class="t"><b>{{ u.name }}</b><span class="tl2">{{ u.tagline }}</span></span><sc-if value="{{ u.me }}" hint-placeholder-val="{{ false }}"><span class="cur">current</span></sc-if><sc-if value="{{ u.notMe }}" hint-placeholder-val="{{ true }}"><span class="go">Sign in</span></sc-if></button>
-                          <button class="ux" onClick="{{ u.toggle }}" aria-expanded="{{ u.openStr }}" aria-label="{{ u.detAria }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-                        </div>
-                        <sc-if value="{{ u.open }}" hint-placeholder-val="{{ false }}">
-                          <div class="det">
-                            <div class="mono">{{ u.roleEmail }}</div>
-                            <div>{{ u.why }}</div>
-                            <div class="tags"><sc-for list="{{ u.facts }}" as="f" hint-placeholder-count="3"><span class="tag">{{ f.k }} <b>{{ f.v }}</b></span></sc-for></div>
-                            <div><div class="k" style="margin-bottom: 6px">Good for testing</div><div class="tags"><sc-for list="{{ u.tests }}" as="ts" hint-placeholder-count="2"><span class="tag">{{ ts }}</span></sc-for></div></div>
-                          </div>
-                        </sc-if>
+                      <div class="{{ u.rowCls }}" onMouseEnter="{{ u.hover }}">
+                        <button class="um" role="menuitem" onClick="{{ u.pick }}" onFocus="{{ u.hover }}" aria-label="{{ u.aria }}" aria-describedby="{{ u.tipId }}"><span class="uav">{{ u.id }}</span><span class="t"><b>{{ u.name }}</b><span class="tl2">{{ u.tagline }}</span></span><sc-if value="{{ u.me }}" hint-placeholder-val="{{ false }}"><span class="cur">current</span></sc-if></button>
                       </div>
                     </sc-for>
                   </div>
-                  <div class="uf"><span>↑↓ move</span><span>↵ sign in</span><span>→ details</span><span>esc close</span></div>
+                  <sc-if value="{{ tip }}" hint-placeholder-val="{{ false }}">
+                    <div class="wh-utip" role="tooltip" id="{{ tip.tipId }}" style="{{ tipStyle }}">
+                      <div class="mono">{{ tip.roleEmail }}</div>
+                      <div>{{ tip.why }}</div>
+                      <div class="tags"><sc-for list="{{ tip.facts }}" as="f" hint-placeholder-count="3"><span class="tag">{{ f.k }} <b>{{ f.v }}</b></span></sc-for></div>
+                      <div><div class="k" style="margin-bottom: 6px">Good for testing</div><div class="tags"><sc-for list="{{ tip.tests }}" as="ts" hint-placeholder-count="2"><span class="tag">{{ ts }}</span></sc-for></div></div>
+                    </div>
+                  </sc-if>
+                  <div class="uf"><span>↑↓ move</span><span>↵ sign in</span><span>esc close</span></div>
                 </div>
               </sc-if>
               <sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
@@ -666,7 +659,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
         </div>
         <div class="cb" aria-label="What you are looking at" style="display: flex; flex-wrap: wrap; gap: 4px 14px; border-top: 1px solid #3A3A36; padding-top: 8px; font-size: 11.5px; color: #D6D4CC">
           <span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 2px; background: #F5C518"></i>This tour</span>
-          <span style="display: flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 16px; border-radius: 8px; background: #F7F6F2; color: #1C1C1A"><svg viewBox="0 0 32 32" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 5H5v22h5M22 5h5v22h-5" stroke-linecap="square"></path><path d="M9.5 11l2.8 10 3.7-7.5 3.7 7.5 2.8-10" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Wireframe tool</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 16px; border-radius: 8px; background: #2E3474; color: #F1F2FF; box-shadow: inset 0 0 0 1px #7FA2FF"><svg viewBox="0 0 32 32" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 5H5v22h5M22 5h5v22h-5" stroke-linecap="square"></path><path d="M9.5 11l2.8 10 3.7-7.5 3.7 7.5 2.8-10" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Wireframe tool</span>
           <span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 2px; border: 1.5px dashed #D6D4CC; box-sizing: border-box"></i>The wireframe it built</span>
         </div>
       </section>
@@ -761,7 +754,7 @@ var STEPS = [
   { key: 'intro', nav: 'Intro' },
   { key: 'brief', nav: 'Brief' },
   { key: 'build', nav: 'Build', title: 'Working, not pictures', body: 'Pages link, forms save and the rules apply. Try it: pick seats for Alex and Sam and watch the total. The exit row is blocked for now. Remember that one.' },
-  { key: 'users', nav: 'Seeded users', title: 'The people who break it come included', body: 'Each prototype ships with a cast: someone with no trips, someone with every perk, one person per role and the edge cases. Open the chevron and the screen behind previews that person, or tap their initials here to sign in. Tomás joined in v3, when fare holds arrived. In the prototype, press U.' },
+  { key: 'users', nav: 'Seeded users', title: 'The people who break it come included', body: 'Each prototype ships with a cast: someone with no trips, someone with every perk, one person per role and the edge cases. Hover a person to see why they exist and preview their screen behind, click to sign in, or tap their initials here. Tomás joined in v3, when fare holds arrived. In the prototype, press U.' },
   { key: 'world', nav: 'Shared world', title: 'One world, many people', body: 'Users share the same data, so hand-offs really flow. Alex books seats for himself and Sam. Switch to Sam and the trip is already in his account.' },
   { key: 'comment', nav: 'Comment', title: 'Point at the problem', body: 'Alex wants the extra legroom of the exit row, but it’s blocked. Press C, click row 12, say what you want and keep Send to coding agent ticked.' },
   { key: 'agent', nav: 'Agent', title: 'Watch it get fixed', body: 'The comment carries the screen, the exact element and the user you were signed in as. Your /sketch session picks it up and each step streams onto the comment. No session open? A short background run does it.' },
@@ -1143,10 +1136,18 @@ class Component extends DCLogic {
       Object.keys(u.stats).forEach(function (k) { facts.push({ k: k, v: String(u.stats[k]) }); });
       Object.keys(u.flags).forEach(function (k) { facts.push({ k: k, v: String(u.flags[k]) }); });
       return { id: u.id, name: u.name, tagline: u.tagline, why: u.why, roleEmail: u.role + ' · ' + u.email, facts: facts, tests: u.tests,
-        me: isMe, notMe: !isMe, chipCls: 'uchip' + (u.id === me.id ? ' on' : ''), shownStr: u.id === me.id ? 'true' : 'false', open: open, openStr: open ? 'true' : 'false', rowCls: 'urow' + (isMe ? ' me' : '') + (open ? ' open' : ''),
-        aria: 'Sign in as ' + u.name, detAria: 'Details for ' + u.name,
+        me: isMe, chipCls: 'uchip' + (u.id === me.id ? ' on' : ''), shownStr: u.id === me.id ? 'true' : 'false', open: open, rowCls: 'urow' + (isMe ? ' me' : ''),
+        aria: 'Sign in as ' + u.name, tipId: 'wh-utip-' + u.id,
         pick: function () { self.signIn(u.id); },
-        toggle: function () { self.setState({ uOpen: open ? '' : u.id }); } };
+        // Details show as a tooltip beside the menu, level with the hovered (or focused) row.
+        hover: function (e) {
+          var rowEl = e.currentTarget.closest('.urow'), menu = rowEl && rowEl.closest('.wh-umenu');
+          if (!menu) return;
+          // Rows in the lower half hang the tooltip upwards from their bottom edge, so it stays level with the menu.
+          var r = rowEl.getBoundingClientRect(), m = menu.getBoundingClientRect();
+          var pos = r.top - m.top < m.height / 2 ? 'top: ' + Math.round(r.top - m.top) + 'px' : 'bottom: ' + Math.round(m.bottom - r.bottom) + 'px';
+          if (self.state.uOpen !== u.id || self.state.uPos !== pos) self.setState({ uOpen: u.id, uPos: pos });
+        } };
     });
 
     var copyCmd = function (i, text) { return function () {
@@ -1262,7 +1263,9 @@ class Component extends DCLogic {
       replayAgent: function () { self.setState({ seats: self.state.seats.filter(function (s) { return parseInt(s, 10) !== 12; }), exitOk: false, thCard: true }); self.send(); },
 
       // toolbar (harness.js renderBar())
-      switcher: st.switcher, switcherStr: st.switcher ? 'true' : 'false', users: users, me: meV, viewer: me,
+      switcher: st.switcher, switcherStr: st.switcher ? 'true' : 'false', users: users,
+      tip: users.filter(function (u) { return u.open; })[0] || false, tipStyle: st.uPos || 'top: 0',
+      unhover: function () { if (self.state.uOpen) self.setState({ uOpen: '' }); }, me: meV, viewer: me,
       viewerLead: (previewing ? 'Previewing ' : 'Signed in as ') + me.name + '.',
       userCls: 'user' + (st.switcher ? ' open' : ''),
       toggleSwitcher: function () { self.setState({ switcher: !self.state.switcher, threads: false, moreOpen: false, uOpen: '' }); },

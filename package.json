@@ -1,6 +1,6 @@
 {
   "name": "wireframe",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Agentic LoFi wireframing: /sketch for Claude Code, a no-build wireframe component library, seeded users and on-UI comments that reach your coding agent.",
   "type": "module",
   "bin": {

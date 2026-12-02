@@ -4,6 +4,11 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.5.3 · 2026-12-02
+
+- **The tool now looks different from your wireframe.** The toolbar, user switcher, comments, threads and menus are deep indigo, so they never blend into the grey wireframe underneath.
+- **Hover a user to see their details.** In the user switcher, hovering (or arrowing to) someone shows why they exist and what to test with them. Click anywhere on the row to sign in.
+
 ## 0.5.2 · 2026-12-02
 
 - **New `/wireframe:update` command.** Type it in Claude Code to get the newest version of Wireframe. Update notices and the prototype banner now point to it. `/sketch update` still works.
