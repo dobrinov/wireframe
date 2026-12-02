@@ -10,8 +10,7 @@
         "status": "approved",
         "by": "Inés Ruiz",
         "byId": "u_ines",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_2",
@@ -22,8 +21,7 @@
         "status": "approved",
         "by": "Tomás Meyer",
         "byId": "u_tomas",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_3",
@@ -34,8 +32,7 @@
         "status": "approved",
         "by": "Inés Ruiz",
         "byId": "u_ines",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_4",
@@ -46,8 +43,7 @@
         "status": "approved",
         "by": "Tomás Meyer",
         "byId": "u_tomas",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_5",
@@ -58,8 +54,7 @@
         "status": "approved",
         "by": "Inés Ruiz",
         "byId": "u_ines",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_6",
@@ -70,8 +65,7 @@
         "status": "pending",
         "by": "Tomás Meyer",
         "byId": "u_tomas",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_7",
@@ -82,8 +76,7 @@
         "status": "pending",
         "by": "Inés Ruiz",
         "byId": "u_ines",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_8",
@@ -94,8 +87,7 @@
         "status": "pending",
         "by": "Tomás Meyer",
         "byId": "u_tomas",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       }
     ],
     "team": [
@@ -115,6 +107,7 @@
     "settings": {
       "plan": "trial_expired",
       "policyLimit": 150,
+      "receiptLimit": 25,
       "currency": "EUR",
       "company": "Ledgerline Ltd",
       "trialEnded": "2026-11-22"

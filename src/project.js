@@ -304,7 +304,7 @@ export function formatForAgent(c, root) {
     lines.push('', `${r.by === 'agent' ? 'Agent' : r.name || 'User'}: ${r.body}`);
     for (const n of r.images || []) lines.push(`Image:    ${img(n)}`);
   }
-  lines.push('', `When done: wf reply ${c.id} "<what you changed>" --resolve`);
+  lines.push('', `When done: wf reply ${c.id} "<what you changed>" --resolve`, `If it needs the person's decision: wf reply ${c.id} "<your question>" (no --resolve)`);
   return lines.join('\n');
 }
 

@@ -4,6 +4,14 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.4.0 · 2026-12-02
+
+- **From wireframe to spec.** `/sketch spec` now starts with `wf export`. It renders every screen as every test user and writes `export/INVENTORY.md`, a fixed list of what each user sees and can do, which the spec is written from. It also lists anything still open (questions, unresolved comments, placeholder text) before you hand over.
+- **Rules, flows and decisions with ids.** `WIREFRAME.md` now has Rules, Flows, Permissions and Decisions sections. Each item has an id (`R-1`, `F-1`, `D-1`) that the screens and the spec point to.
+- **Checked data model.** `seed/schema.json` describes the test data, and `wf lint` checks every seed file against it. Lint also checks the rules, permissions and screens named in `WIREFRAME.md`.
+- **Toolbar out of the way.** Drag the toolbar by its handle to any corner or edge, or minimise it to a small chip with the arrow button or H. The chip still shows the current user, open threads and agent status. Both are remembered per project.
+- When a comment needs your decision, Claude asks instead of guessing, even when it handles comments in the background. It keeps `WIREFRAME.md` up to date after every round of comments.
+
 ## 0.3.1 · 2026-11-26
 
 - Prototypes no longer reload while you're writing a comment or a reply: they wait until you've posted it.

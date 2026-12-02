@@ -10,8 +10,7 @@
         "status": "draft",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_2",
@@ -22,8 +21,7 @@
         "status": "draft",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_3",
@@ -34,8 +32,7 @@
         "status": "draft",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_4",
@@ -46,8 +43,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": true
+        "receipt": true
       },
       {
         "id": "exp_5",
@@ -58,8 +54,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_6",
@@ -70,8 +65,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_7",
@@ -82,8 +76,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_8",
@@ -94,8 +87,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_9",
@@ -106,8 +98,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_10",
@@ -118,8 +109,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_11",
@@ -130,8 +120,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_12",
@@ -143,7 +132,6 @@
         "by": "Sam Okafor",
         "byId": "u_sam",
         "receipt": false,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       }
     ],
@@ -194,6 +182,7 @@
     "settings": {
       "plan": "pro",
       "policyLimit": 150,
+      "receiptLimit": 25,
       "currency": "EUR",
       "company": "Ledgerline Ltd"
     }

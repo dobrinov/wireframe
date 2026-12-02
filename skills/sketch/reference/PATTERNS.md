@@ -4,7 +4,7 @@ Copy these patterns; they keep every prototype working the same way. A complete 
 
 ## Project layout
 ```
-WIREFRAME.md          brief, screens, data model, users, decisions, changelog
+WIREFRAME.md          brief, screens, rules, flows, permissions, decisions, data model, users, changelog
 screens/index.html    start screen (served at /)
 screens/<name>.html   one file per screen; link between them with /<name>.html
 screens/app.css       optional: local styles (tokens only)
@@ -12,7 +12,59 @@ screens/components.js optional: local wf-* components (see STYLE.md recipe)
 seed/users.json       the cast of seeded users (see PERSONAS.md)
 seed/<id>.json        that user's data: { "data": { "<collection>": [ … ] } }
 seed/shared.json      data every user sees, merged under their own
+seed/schema.json      the data model every seed file must follow (wf lint checks it)
+export/               written by wf export at hand-over: INVENTORY.md and inventory.json
 ```
+
+## Spec register (WIREFRAME.md)
+The wireframe becomes a spec, so everything a spec needs has an id that never changes or gets reused:
+
+```markdown
+## Rules
+- **R-1** Lodging over `settings.policyLimit` (€150) is flagged "Over policy". It is not blocked. Shown on expenses.html, approvals.html.
+- **R-2** The submitter gets an email when an expense is rejected (no screen).
+
+## Flows
+- **F-1** Submit an expense: expenses.html → New expense → Submit for approval → expense.html shows Pending.
+
+## Permissions
+| Action | Submitter | Approver |
+|---|---|---|
+| `submit` Add and submit own expenses | ✓ | ✓ |
+| `approve` Approve others' expenses | – | ✓ |
+
+## Decisions
+- **D-1** Breaches are flagged, not blocked (comment #4).
+
+## Open questions
+- **Q-1** Can approvers edit the amount?
+```
+
+- **Rules** are anything a developer must implement the same way: limits, validation, who may do what, what blocks what, what happens automatically. Put the element that shows a rule under `data-rule="R-1"` (several: `data-rule="R-1 R-4"`; from a script: `el.setAttribute('data-rule', 'R-1')`). When a rule names screens ("Shown on expenses.html"), `wf export` checks that a seeded user really sees it there.
+- **Numbers in rules live in seed data** (`settings.policyLimit`), and screens read them from `wf.store`. Never write a threshold as a literal in a screen: copy and behaviour drift apart.
+- **Permissions** columns are the `Role` flag of seeded users (`flags.Role`). A row starting with a `` `permission` `` key must match each of those users' `permissions`, and `wf lint` checks it.
+- **Decisions** cite the comment that settled them. **Open questions** stay open until answered, and `wf export` won't hand over while any are left (unless the person agrees).
+- `wf lint` reports undefined ids, rules no screen marks, screens that don't exist and permission mismatches.
+
+## Data model (seed/schema.json)
+Every collection and single value in the seed files is declared, and `wf lint` checks every seed file against it:
+
+```json
+{
+  "collections": {
+    "expenses": { "fields": {
+      "id": "id", "merchant": "string", "amount": "number", "date": "date",
+      "status": ["draft", "pending", "approved", "rejected"],
+      "byId": "ref:team", "receipt": "boolean", "reason": "string?",
+      "managerId": { "type": "ref", "to": "team", "optional": true, "new": true, "description": "Who approves it" }
+    } },
+    "team": { "fields": { "id": "id", "name": "string", "role": ["Submitter", "Approver"], "email": "email" } }
+  },
+  "values": { "settings": { "fields": { "policyLimit": "number", "currency": "string" } } },
+  "user": { "plan": ["free", "pro"], "permissions": { "type": "array", "items": ["submit", "approve"] }, "memberId": "ref:team?" }
+}
+```
+Types: `id`, `string`, `number`, `integer`, `boolean`, `date` (YYYY-MM-DD), `datetime`, `email`, an enum (a list), `ref:<collection>`, `<type>[]`, `object`. A field is required unless it ends in `?`. `user` lists the fields on seeded users that screens branch on. In an existing app, mark new collections and fields `"new": true`. Don't store what screens can compute (an "over policy" flag): compute it from the record and settings.
 
 ## Shared shell
 Every screen repeats the same shell, so navigation always works. Keep the nav identical across screens. The active item highlights itself.

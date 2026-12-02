@@ -69,11 +69,11 @@
       "role": "Manager · Sales",
       "email": "alex@demo.wf",
       "tagline": "Manager with a full approval queue",
-      "why": "Has nine items waiting from a team of five, two over policy. Use for bulk approve and reject with a reason.",
+      "why": "Has nine items waiting from a team of five, two over policy and one without a receipt. Use for bulk approve and reject with a reason.",
       "tests": [
         "Bulk approve",
         "Reject with reason",
-        "Over-policy flags"
+        "Over-policy and missing-receipt flags"
       ],
       "stats": {
         "To approve": 9,

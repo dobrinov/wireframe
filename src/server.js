@@ -41,7 +41,9 @@ function describeStreamEvent(ev, root) {
   return out;
 }
 
-export async function serve({ root, port = 4321, open = false, library = false, quiet = false }) {
+// ephemeral: a private server for one job (wf export): no server.json, no live reload,
+// no update check, no signal handlers, and close() stops it.
+export async function serve({ root, port = 4321, open = false, library = false, quiet = false, ephemeral = false }) {
   const p = root ? paths(root) : null;
   const browsers = new Set();
   const watchers = new Set();
@@ -77,7 +79,7 @@ export async function serve({ root, port = 4321, open = false, library = false, 
     const open = pending(root).filter((c) => run.ids.includes(c.id) && c.status === 'working');
     if (!open.length) finishRun();
   };
-  const log = (...a) => { if (!quiet) console.log(...a); };
+  const log = (...a) => { if (!quiet && !ephemeral) console.log(...a); };
 
   const send = (set, event, data) => {
     const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
@@ -138,6 +140,8 @@ export async function serve({ root, port = 4321, open = false, library = false, 
       const prompt = [
         'You are the /sketch agent for the LoFi prototype in this folder. No interactive session was listening, so you were started to handle comments left on the prototype.',
         'Read WIREFRAME.md, then follow the wireframe skill (style rules and components). For each comment below: make the change in screens/ or seed/, keep it LoFi and on-library, then run the reply command it shows with a one-line summary.',
+        'Nobody can answer you during this run. If a comment asks a question or needs a product decision, do not guess: reply with the question or the options, leave out --resolve, and add it under Open questions in WIREFRAME.md as the next Q-n.',
+        'After the changes, keep WIREFRAME.md true to the screens: Screens, Rules (R-n, with data-rule on the element that shows each), Flows, Permissions, Data model (and seed/schema.json), Decisions (D-n citing the comment, e.g. "comment #12") and a Changelog line. Then run wf lint and fix every problem it reports.',
         '', ...queued.map((c) => formatForAgent({ ...c, status: 'working' }, root)),
       ].join('\n');
       const logFd = fs.openSync(p.headlessLog, 'a');
@@ -173,10 +177,10 @@ export async function serve({ root, port = 4321, open = false, library = false, 
   // ---- live reload ----
   let reloadTimer = null;
   let changed = new Set();
-  if (root) {
+  if (root && !ephemeral) {
     try {
       fs.watch(root, { recursive: true }, (_ev, file) => {
-        if (!file || file.startsWith('.wireframe') || file.includes(`${path.sep}.`) || file.startsWith('.')) return;
+        if (!file || file.startsWith('.wireframe') || file.startsWith('export') || file.includes(`${path.sep}.`) || file.startsWith('.')) return;
         changed.add(file);
         clearTimeout(reloadTimer);
         reloadTimer = setTimeout(() => {
@@ -286,6 +290,7 @@ export async function serve({ root, port = 4321, open = false, library = false, 
   });
 
   const actualPort = await listen(server, port);
+  if (ephemeral) return { server, port: actualPort, url: `http://localhost:${actualPort}/`, close: () => new Promise((r) => { server.closeAllConnections?.(); server.close(() => r()); }) };
   if (root) writeJSON(p.server, { port: actualPort, pid: process.pid, version: VERSION, startedAt: new Date().toISOString() });
   const url = `http://localhost:${actualPort}${library ? '/_wf/library' : '/'}`;
   log(`\n  wf ${library ? 'library' : `· ${path.basename(root)}`}\n  ➜ ${url}\n`);

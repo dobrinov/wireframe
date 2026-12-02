@@ -216,3 +216,135 @@ test('telemetry: install once, update on version change, nothing when off', asyn
     for (const k of keys) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }
   }
 });
+
+// ---- spec register, schema and export ----------------------------------------
+import { readRegister } from '../src/spec.js';
+import { normField } from '../src/schema.js';
+import { exportProject, findChrome, contentHash } from '../src/export.js';
+
+const write = (root, rel, text) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), typeof text === 'string' ? text : JSON.stringify(text, null, 2)); };
+const REGISTER = `# Demo
+
+## Rules
+- **R-1** Orders over \`settings.limit\` need approval. Shown on index.html.
+- **R-2** A nightly email goes out (no screen).
+- **R-3** Nobody sees this rule anywhere.
+
+## Flows
+- **F-1** Order: index.html → detail.html → done.
+
+## Permissions
+| Action | Admin |
+|---|---|
+| \`approve\` Approve orders | ✓ |
+| \`delete\` Delete orders | – |
+
+## Decisions
+- **D-1** Flag, don't block (comment #99).
+
+## Open questions
+- **Q-1** Allow partial orders?
+`;
+
+test('the spec register: ids, rules marked on screens, screens that exist, permissions that match users', () => {
+  const root = newProject();
+  write(root, 'WIREFRAME.md', REGISTER);
+  write(root, 'screens/index.html', '<wf-alert data-rule="R-1">Needs approval</wf-alert><button data-rule="R-9">x</button><script>el.setAttribute("data-rule", "R-1")</script>');
+  const users = JSON.parse(fs.readFileSync(paths(root).users, 'utf8'));
+  users.users[1].permissions = ['delete']; // power is flags.Role Admin: lacks approve, has delete
+  write(root, 'seed/users.json', users);
+  const reg = readRegister(root);
+  assert.deepEqual(reg.items.map((i) => i.id), ['R-1', 'R-2', 'R-3', 'F-1', 'D-1', 'Q-1']);
+  assert.ok(reg.items.find((i) => i.id === 'R-2').noScreen);
+  assert.deepEqual(reg.items.find((i) => i.id === 'F-1').screens, ['index.html', 'detail.html']);
+  const problems = lint(root);
+  const has = (rule, text) => problems.some((p) => p.rule === rule && p.message.includes(text));
+  assert.ok(has('spec-undefined', 'R-9'));
+  assert.ok(has('spec-unshown', 'R-3') && !has('spec-unshown', 'R-2') && !has('spec-unshown', 'R-1 '));
+  assert.ok(has('spec-screen', 'detail.html'));
+  assert.ok(has('spec-permission', '`approve`') && has('spec-permission', '`delete`'));
+  assert.ok(has('spec-comment', '#99'));
+  assert.equal(problems.find((p) => p.rule === 'spec-unshown').level, 'warn');
+  write(root, 'WIREFRAME.md', REGISTER + '\n## Rules\n- **R-1** again\n');
+  assert.ok(lint(root).some((p) => p.rule === 'spec-duplicate'));
+});
+
+test('seed/schema.json: shorthand types, and every seed file is checked against it', () => {
+  assert.deepEqual(normField('string?'), { type: 'string', optional: true });
+  assert.deepEqual(normField('ref:team'), { type: 'ref', to: 'team', optional: false });
+  assert.deepEqual(normField(['a', 'b']), { type: 'enum', values: ['a', 'b'] });
+  assert.deepEqual(normField('date[]'), { type: 'array', items: { type: 'date', optional: false }, optional: false });
+  const root = newProject();
+  assert.deepEqual(lint(root), [], 'a new project passes lint');
+  write(root, 'seed/schema.json', {
+    collections: { orders: { fields: { id: 'id', total: 'number', status: ['open', 'paid'], ownerId: 'ref:team', note: 'string?' } }, team: { fields: { id: 'id', name: 'string' } } },
+    values: { settings: { fields: { limit: 'number' } } },
+    user: { plan: ['free', 'pro'] },
+  });
+  write(root, 'seed/power.json', { data: {
+    orders: [{ id: 'o1', total: 5, status: 'open', ownerId: 't1' }, { id: 'o2', total: '5', status: 'lost', ownerId: 't9', colour: 'red' }],
+    team: [{ id: 't1', name: 'Ana' }],
+    settings: { limit: 100 },
+    widgets: [],
+  } });
+  const msgs = lint(root).filter((p) => p.rule.startsWith('schema')).map((p) => `${p.file}:${p.line} ${p.message}`);
+  const has = (s) => assert.ok(msgs.some((m) => m.includes(s)), `${s}\n${msgs.join('\n')}`);
+  has('o2: total should be a number');
+  has('o2: status is "lost"');
+  has('o2: ownerId points to "t9", which is not in team');
+  has('o2: colour is not in seed/schema.json');
+  has('"widgets" is not a collection');
+  has('user empty: plan is missing');
+  assert.ok(!msgs.some((m) => m.includes('o1:')), 'a valid record passes');
+  assert.ok(msgs.some((m) => /seed\/power\.json:\d+ orders o2/.test(m) && !m.includes(':1 orders')), 'points at the record’s line');
+  fs.rmSync(path.join(root, 'seed/schema.json'));
+  assert.equal(lint(root).find((p) => p.rule === 'schema-missing').level, 'warn');
+});
+
+test('the example passes lint with its register and schema, and its content hash is stable', () => {
+  const ex = path.resolve('examples/expense-approvals');
+  assert.deepEqual(lint(ex), []);
+  assert.equal(contentHash(ex), contentHash(ex));
+  assert.match(contentHash(ex), /^[0-9a-f]{12}$/);
+});
+
+test('wf export renders every screen as every user, the same way every time', { skip: !findChrome() || typeof WebSocket !== 'function' ? 'needs Chrome and Node 22+' : false, timeout: 120000 }, async () => {
+  const root = newProject();
+  write(root, 'WIREFRAME.md', '# Demo\n\n## Rules\n- **R-1** Only admins delete. Shown on index.html, item.html.\n\n## Open questions\n- **Q-1** Undo?\n');
+  write(root, 'seed/schema.json', { collections: { items: { fields: { id: 'id', name: 'string' } } }, values: {}, user: { admin: 'boolean?' } });
+  const users = JSON.parse(fs.readFileSync(paths(root).users, 'utf8'));
+  users.users[1].admin = true;
+  write(root, 'seed/users.json', users);
+  write(root, 'seed/power.json', { data: { items: [{ id: 'a', name: 'Alpha' }, { id: 'b', name: 'Beta' }] } });
+  const shell = (body) => `<!doctype html><html><head><title>Demo</title><link rel="stylesheet" href="/_wf/wf.css"><script type="module" src="/_wf/wf.js"></script></head><body class="wf"><main>${body}</main></body></html>`;
+  write(root, 'screens/index.html', shell(`<div id="list"></div><script type="module">
+    const wf = await window.wfReady;
+    wf.mount('#list', () => wf.html\`\${wf.store.all('items').map((i) => wf.html\`<a href="/item.html?id=\${i.id}">\${i.name}</a>\`)}
+      <button data-rule="R-1" \${wf.user.admin ? '' : wf.raw('disabled data-tip="Only admins can delete"')}>Delete all</button>\`);
+  </script>`));
+  write(root, 'screens/item.html', shell(`<h1 id="h"></h1><wf-field label="Name" required><input name="name"></wf-field><script type="module">
+    const wf = await window.wfReady;
+    const item = wf.store.get('items', wf.params.id);
+    document.getElementById('h').textContent = item?.name || '';
+    if (!item) document.querySelector('main').insertAdjacentHTML('afterbegin', '<wf-empty title="Not found"></wf-empty>');
+  </script>`));
+  const a = await exportProject(root);
+  const inv = a.inventory;
+  assert.equal(inv.version, contentHash(root));
+  const page = (screen, user, url) => inv.pages.find((p) => p.screen === screen && p.user === user && (!url || p.url === url));
+  const del = (u) => page('index.html', u).actions.find((x) => x.label === 'Delete all');
+  assert.deepEqual(del('empty'), { label: 'Delete all', disabled: true, why: 'Only admins can delete', rules: 'R-1' });
+  assert.equal(del('power').disabled, undefined);
+  assert.deepEqual(page('index.html', 'power').navigatesTo, ['item.html']);
+  assert.ok(page('item.html', 'power', '/item.html?id=a'), 'a detail page reached through a link is rendered');
+  assert.equal(page('item.html', 'power', '/item.html?id=b'), undefined, 'a second detail page in the same state is left out');
+  assert.equal(page('item.html', 'power', '/item.html?id=a').heading, 'Alpha');
+  assert.deepEqual(page('item.html', 'empty').fields, [{ label: 'Name', control: 'text', required: true }]);
+  assert.deepEqual(inv.open.map((o) => o.kind).sort(), ['question', 'rule']);
+  assert.ok(inv.open.some((o) => o.text.includes('R-1 names item.html')));
+  const md = fs.readFileSync(path.join(root, 'export/INVENTORY.md'), 'utf8');
+  assert.ok(md.includes(`Version \`${inv.version}\``) && md.includes('Only admins can delete'));
+  const json1 = fs.readFileSync(path.join(root, 'export/inventory.json'), 'utf8');
+  await exportProject(root);
+  assert.equal(fs.readFileSync(path.join(root, 'export/inventory.json'), 'utf8'), json1, 'a second export is identical');
+});

@@ -10,8 +10,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": true
+        "receipt": true
       },
       {
         "id": "exp_2",
@@ -22,8 +21,7 @@
         "status": "pending",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_3",
@@ -34,8 +32,7 @@
         "status": "pending",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_4",
@@ -46,8 +43,7 @@
         "status": "pending",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_5",
@@ -58,8 +54,7 @@
         "status": "pending",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": true
+        "receipt": true
       },
       {
         "id": "exp_6",
@@ -70,8 +65,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_7",
@@ -82,8 +76,7 @@
         "status": "pending",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_8",
@@ -94,8 +87,7 @@
         "status": "pending",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_9",
@@ -106,8 +98,7 @@
         "status": "pending",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_10",
@@ -118,8 +109,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_11",
@@ -130,8 +120,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_12",
@@ -142,8 +131,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_13",
@@ -154,8 +142,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_14",
@@ -166,8 +153,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": true
+        "receipt": true
       },
       {
         "id": "exp_15",
@@ -178,8 +164,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_16",
@@ -190,8 +175,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_17",
@@ -202,8 +186,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_18",
@@ -214,8 +197,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_19",
@@ -226,8 +208,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_20",
@@ -238,8 +219,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_21",
@@ -250,8 +230,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_22",
@@ -262,8 +241,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_23",
@@ -274,8 +252,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_24",
@@ -286,8 +263,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_25",
@@ -298,8 +274,7 @@
         "status": "pending",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       }
     ],
     "team": [
@@ -349,6 +324,7 @@
     "settings": {
       "plan": "pro",
       "policyLimit": 150,
+      "receiptLimit": 25,
       "currency": "EUR",
       "company": "Ledgerline Ltd"
     }

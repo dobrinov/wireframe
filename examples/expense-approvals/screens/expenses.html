@@ -39,14 +39,14 @@
         </wf-grid>
         <wf-field label="Category"><select name="category"><option>Travel</option><option>Lodging</option><option>Meals</option><option>Software</option><option>Office</option></select></wf-field>
         <wf-upload label="Drop the receipt" hint="PDF, JPG or PNG"></wf-upload>
-        <wf-field label="Note for your manager" optional><textarea name="note" style="min-height:64px"></textarea></wf-field>
+        <wf-field label="Note for the approver" optional><textarea name="note" style="min-height:64px"></textarea></wf-field>
       </form>
       <footer><button data-close>Cancel</button><button id="save-draft">Save draft</button><button data-variant="primary" id="submit">Submit for approval</button></footer>
     </wf-modal>
   </main>
 </wf-app>
 <script type="module">
-import { wf, can, mine, guard, statusBadge } from './app.js';
+import { wf, can, mine, guard, statusBadge, overPolicy } from './app.js';
 const viewer = !can('submit');
 const ui = { tab: 'All', page: 1 };
 const per = 15;
@@ -77,7 +77,7 @@ const render = wf.mount('#rows', () => {
   pager.setAttribute('page', ui.page);
   return wf.html`${all.slice((ui.page - 1) * per, ui.page * per).map((e) => wf.html`
     <tr data-id="${e.id}" data-href="/expense.html?id=${e.id}">
-      <td><b>${e.merchant}</b>${e.overPolicy ? wf.html` <wf-badge status="problem">Over policy</wf-badge>` : ''}</td><td>${e.category}</td><td data-sort="${e.date}">${wf.format.shortDate(e.date)}</td>
+      <td><b>${e.merchant}</b>${overPolicy(e) ? wf.html` <wf-badge status="problem" data-rule="R-1">Over policy</wf-badge>` : ''}</td><td>${e.category}</td><td data-sort="${e.date}">${wf.format.shortDate(e.date)}</td>
       ${showBy ? wf.html`<td>${e.by}</td>` : ''}<td>${statusBadge(e.status)}</td>
       <td>${e.receipt ? 'Attached' : wf.html`<span data-tip="Add a receipt before submitting">✕ Missing</span>`}</td><td class="wf-num" data-sort="${e.amount}">${wf.format.money(e.amount)}</td>
     </tr>`)}`;
@@ -96,10 +96,10 @@ const save = (status) => {
   fields[1].setAttribute('error', Number(v.amount) > 0 ? '' : 'Enter an amount');
   if (!v.merchant || !(Number(v.amount) > 0)) return;
   const receipt = form.querySelector('wf-upload').files.length > 0;
-  wf.store.add('expenses', { merchant: v.merchant, amount: Number(v.amount), date: v.date, category: v.category, note: v.note, receipt, status, by: wf.user.name, byId: wf.user.memberId, overPolicy: v.category === 'Lodging' && Number(v.amount) > 270 });
+  wf.store.add('expenses', { merchant: v.merchant, amount: Number(v.amount), date: v.date, category: v.category, note: v.note, receipt, status, by: wf.user.name, byId: wf.user.memberId });
   wf.close('new-expense');
   form.reset();
-  wf.toast(status === 'draft' ? 'Draft saved' : 'Submitted to your manager');
+  wf.toast(status === 'draft' ? 'Draft saved' : 'Submitted for approval');
 };
 document.getElementById('save-draft').onclick = () => save('draft');
 document.getElementById('submit').onclick = () => save('pending');

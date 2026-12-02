@@ -10,8 +10,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_2",
@@ -22,8 +21,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_3",
@@ -34,8 +32,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_4",
@@ -46,8 +43,7 @@
         "status": "pending",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_6",
@@ -59,7 +55,6 @@
         "by": "Alex Reyes",
         "byId": "u_alex",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -71,8 +66,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_8",
@@ -83,8 +77,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_9",
@@ -95,8 +88,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_10",
@@ -107,8 +99,7 @@
         "status": "pending",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_12",
@@ -120,7 +111,6 @@
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -132,8 +122,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_14",
@@ -144,8 +133,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_15",
@@ -156,8 +144,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": true
+        "receipt": true
       },
       {
         "id": "exp_16",
@@ -168,8 +155,7 @@
         "status": "pending",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_18",
@@ -181,7 +167,6 @@
         "by": "Mira Haddad",
         "byId": "u_mira",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -193,8 +178,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_20",
@@ -205,8 +189,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_21",
@@ -217,8 +200,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_22",
@@ -229,8 +211,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_24",
@@ -242,7 +223,6 @@
         "by": "Jon Abbe",
         "byId": "u_jon",
         "receipt": false,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -254,8 +234,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_26",
@@ -266,8 +245,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_27",
@@ -278,8 +256,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_28",
@@ -290,8 +267,7 @@
         "status": "pending",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_30",
@@ -303,7 +279,6 @@
         "by": "Lena Park",
         "byId": "u_lena",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -315,8 +290,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_32",
@@ -327,8 +301,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_33",
@@ -339,8 +312,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_34",
@@ -351,8 +323,7 @@
         "status": "pending",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_36",
@@ -364,7 +335,6 @@
         "by": "Sam Okafor",
         "byId": "u_sam",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -376,8 +346,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_38",
@@ -388,8 +357,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_39",
@@ -400,8 +368,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_40",
@@ -412,8 +379,7 @@
         "status": "pending",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_42",
@@ -425,7 +391,6 @@
         "by": "Priya Walsh",
         "byId": "u_priya",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -437,8 +402,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_44",
@@ -449,8 +413,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_45",
@@ -461,8 +424,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_46",
@@ -473,8 +435,7 @@
         "status": "pending",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_48",
@@ -486,7 +447,6 @@
         "by": "Alex Reyes",
         "byId": "u_alex",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -498,8 +458,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_50",
@@ -510,8 +469,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_51",
@@ -522,8 +480,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_52",
@@ -534,8 +491,7 @@
         "status": "pending",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_54",
@@ -547,7 +503,6 @@
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -559,8 +514,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_56",
@@ -571,8 +525,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_57",
@@ -583,8 +536,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_58",
@@ -595,8 +547,7 @@
         "status": "pending",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_60",
@@ -608,7 +559,6 @@
         "by": "Mira Haddad",
         "byId": "u_mira",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -620,8 +570,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_62",
@@ -632,8 +581,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_63",
@@ -644,8 +592,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_64",
@@ -656,8 +603,7 @@
         "status": "pending",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_66",
@@ -669,7 +615,6 @@
         "by": "Jon Abbe",
         "byId": "u_jon",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -681,8 +626,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_68",
@@ -693,8 +637,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_69",
@@ -705,8 +648,7 @@
         "status": "approved",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_70",
@@ -717,8 +659,7 @@
         "status": "pending",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_72",
@@ -730,7 +671,6 @@
         "by": "Lena Park",
         "byId": "u_lena",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -742,8 +682,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_74",
@@ -754,8 +693,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_75",
@@ -766,8 +704,7 @@
         "status": "approved",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": true
+        "receipt": true
       },
       {
         "id": "exp_76",
@@ -778,8 +715,7 @@
         "status": "pending",
         "by": "Alex Reyes",
         "byId": "u_alex",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_78",
@@ -791,7 +727,6 @@
         "by": "Sam Okafor",
         "byId": "u_sam",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -803,8 +738,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_80",
@@ -815,8 +749,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_81",
@@ -827,8 +760,7 @@
         "status": "approved",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_82",
@@ -839,8 +771,7 @@
         "status": "pending",
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_84",
@@ -852,7 +783,6 @@
         "by": "Priya Walsh",
         "byId": "u_priya",
         "receipt": true,
-        "overPolicy": true,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -864,8 +794,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": false,
-        "overPolicy": false
+        "receipt": false
       },
       {
         "id": "exp_86",
@@ -876,8 +805,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_87",
@@ -888,8 +816,7 @@
         "status": "approved",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_88",
@@ -900,8 +827,7 @@
         "status": "pending",
         "by": "Mira Haddad",
         "byId": "u_mira",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_90",
@@ -913,7 +839,6 @@
         "by": "Alex Reyes",
         "byId": "u_alex",
         "receipt": true,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       },
       {
@@ -925,8 +850,7 @@
         "status": "approved",
         "by": "Priya Walsh",
         "byId": "u_priya",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_92",
@@ -937,8 +861,7 @@
         "status": "approved",
         "by": "Sam Okafor",
         "byId": "u_sam",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_93",
@@ -949,8 +872,7 @@
         "status": "approved",
         "by": "Lena Park",
         "byId": "u_lena",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_94",
@@ -961,8 +883,7 @@
         "status": "pending",
         "by": "Jon Abbe",
         "byId": "u_jon",
-        "receipt": true,
-        "overPolicy": false
+        "receipt": true
       },
       {
         "id": "exp_96",
@@ -974,7 +895,6 @@
         "by": "Tomi Lindqvist",
         "byId": "u_tomi",
         "receipt": false,
-        "overPolicy": false,
         "reason": "Please attach the itemised receipt."
       }
     ],
@@ -1097,6 +1017,7 @@
     "settings": {
       "plan": "enterprise",
       "policyLimit": 150,
+      "receiptLimit": 25,
       "currency": "EUR",
       "company": "Ledgerline Ltd"
     }

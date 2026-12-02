@@ -48,7 +48,7 @@ If users in different roles act on the same records (approval flows, hand-offs),
   ]
 }
 ```
-`stats` and `flags` are display-only (label → value). Put the fields that screens branch on (`plan`, `permissions`, `limits`, `team`…) as top-level fields.
+`stats` and `flags` are display-only (label → value), except `flags.Role`, which names the user's column in the Permissions table of WIREFRAME.md. Put the fields that screens branch on (`plan`, `permissions`, `limits`, `team`…) as top-level fields, and declare them under `"user"` in `seed/schema.json`.
 
 ## seed/<id>.json
 ```json

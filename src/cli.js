@@ -9,6 +9,7 @@ import {
 } from './project.js';
 import { serve, which, openBrowser } from './server.js';
 import { lint } from './lint.js';
+import { exportProject } from './export.js';
 import { VERSION, updateInfo, compareVersions, localChangelog, UPDATE_COMMANDS } from './update.js';
 import { track, setEnabled, disabledReason, NOTICE } from './telemetry.js';
 
@@ -27,8 +28,13 @@ Agent loop
   wf inbox                 List comments waiting for the agent
   wf progress <id> "<text>"            Show what you are doing on a comment, live in the browser
   wf reply <id> "<text>" [--resolve]   Answer a comment (and resolve it)
-  wf lint [dir]            Check screens follow the wireframe style rules
+  wf lint [dir]            Check style rules, the spec register (WIREFRAME.md) and seed data (seed/schema.json)
   wf snapshot [label]      Save a copy of screens and seed data in history
+
+Hand-over
+  wf export [dir] [--screenshots] [--allow-open]
+                           Render every screen as every user into export/INVENTORY.md, the input for a spec.
+                           Fails while anything is open (questions, comments, lint errors), unless --allow-open
 
 Info
   wf users                 Show the seeded users of this prototype
@@ -57,6 +63,7 @@ export async function main(argv) {
     case 'reply': return cmdReply(args, flags);
     case 'progress': return cmdProgress(args, flags);
     case 'lint': return cmdLint(args[0], flags);
+    case 'export': return cmdExport(args[0], flags);
     case 'snapshot': return cmdSnapshot(args[0], flags);
     case 'users': return cmdUsers(args[0], flags);
     case 'status': return cmdStatus(args[0], flags);
@@ -278,10 +285,30 @@ function cmdLint(dir, flags) {
   const root = resolveProject(dir);
   const problems = lint(root);
   if (flags.json) return console.log(JSON.stringify(problems, null, 2));
-  if (!problems.length) return console.log('✓ Screens follow the wireframe style rules.');
-  for (const p of problems) console.log(`${p.file}:${p.line}  ${p.rule}  ${p.message}`);
-  console.log(`\n${problems.length} problem(s). Style rules: wf docs style`);
-  process.exitCode = 1;
+  const errors = problems.filter((p) => p.level !== 'warn');
+  const warns = problems.filter((p) => p.level === 'warn');
+  if (!problems.length) return console.log('✓ Screens, spec register and seed data check out.');
+  for (const p of [...errors, ...warns]) console.log(`${p.file}:${p.line}  ${p.level === 'warn' ? 'warning ' : ''}${p.rule}  ${p.message}`);
+  console.log(`\n${errors.length} problem(s), ${warns.length} warning(s). Rules: wf docs style · wf docs patterns ("Spec register", "Data model")`);
+  if (errors.length) process.exitCode = 1;
+}
+
+async function cmdExport(dir, flags) {
+  const root = resolveProject(dir);
+  const { dir: out, inventory: inv } = await exportProject(root, { screenshots: !!flags.screenshots, log: flags.json ? () => {} : (s) => console.log(s) });
+  track('export');
+  if (flags.json) console.log(JSON.stringify({ dir: out, version: inv.version, renders: inv.pages.length, open: inv.open }, null, 2));
+  else {
+    console.log(`\nWrote ${path.relative(process.cwd(), path.join(out, 'INVENTORY.md')) || out} (version ${inv.version}: ${inv.screens.length} screens × ${inv.users.length} users = ${inv.pages.length} renders)`);
+    if (inv.open.length) {
+      console.log(`\n${inv.open.length} open item(s):`);
+      for (const o of inv.open) console.log(`  ${o.kind.padEnd(8)} ${o.text}`);
+    }
+  }
+  if (inv.open.length && !flags['allow-open']) {
+    if (!flags.json) console.log('\nNot ready to hand over: settle these first, or run with --allow-open to write the spec with them listed as open.');
+    process.exitCode = 1;
+  } else if (!flags.json) console.log(inv.open.length ? '\nHanding over with open items listed.' : '\n✓ Nothing open: ready to write the spec from it.');
 }
 
 function cmdSnapshot(label, flags) {

@@ -44,6 +44,15 @@ Already have Node 18+? `node bin/wf.js setup` does the same from a shell.
 - Talk to Claude to change it, or comment in the browser: press **C**, click anything, write, and tick *Send to coding agent*.
 - Press **U** to switch seeded users. Each one shows a different state: empty, power user, each role, each plan, edge cases. Claude revises the cast as the prototype grows.
 - `/sketch` inside a prototype folder resumes it. `/sketch open <name>` opens an older one.
+- `/sketch spec` hands it over. Claude runs `wf export` and writes the spec from what it produces, in your format or spec tool.
+
+### From wireframe to spec
+A wireframe only works as a spec if two people (or two agent runs) read the same thing from it. So the facts a spec needs live in one place each, and `wf` checks them:
+
+- **The spec register in `WIREFRAME.md`.** Rules, flows, decisions and open questions carry ids that never change (`R-1`, `F-1`, `D-1`, `Q-1`), plus a permissions table. Screens mark the element that shows a rule with `data-rule="R-1"`.
+- **The data model in `seed/schema.json`.** Every seed file must follow it, and thresholds live in seed settings, not in screen code.
+- **`wf lint`** fails on rules screens point to but nobody defined, screens that don't exist, permission rows that don't match the seeded users, and seed data that breaks the schema. It warns about rules no screen marks.
+- **`wf export`** renders every screen as every seeded user in headless Chrome and writes `export/INVENTORY.md` and `inventory.json`. For each screen and user, it lists what's visible, which actions are allowed or disabled (with the reason), the fields and dialogs, the rules shown, and where the screen leads. The same wireframe always gives the same file, stamped with a content version the spec cites. It refuses to hand over while anything is open (questions, unresolved comments, lint errors, rules no user sees, placeholder copy), unless you agree to `--allow-open`.
 
 ### How comments reach the agent
 ```
@@ -64,7 +73,7 @@ The `wf` server checks [`CHANGELOG.md`](CHANGELOG.md) on GitHub's `main` branch 
 
 ## Usage counts
 
-To see how many people use Wireframe and which parts, `wf` sends anonymous events to [Plausible](https://plausible.io): first install, update (from/to version), prototype created, prototype or library opened, and comment sent to the agent. Each carries only the `wf` version, the operating system and the Node.js major version. No IDs, names, paths, prototype contents or comment text. The first time, `wf` prints a one-line notice.
+To see how many people use Wireframe and which parts, `wf` sends anonymous events to [Plausible](https://plausible.io): first install, update (from/to version), prototype created, prototype or library opened, comment sent to the agent, and export run. Each carries only the `wf` version, the operating system and the Node.js major version. No IDs, names, paths, prototype contents or comment text. The first time, `wf` prints a one-line notice.
 
 Turn it off with `wf telemetry off`, `WF_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`, or for one prototype with `{"telemetry": false}` in its `.wireframe/config.json`. It is always off in CI. `wf telemetry` shows whether it is on.
 
@@ -74,6 +83,7 @@ Turn it off with `wf telemetry off`, `WF_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`, or
 ```
 wf setup | doctor | new <name> [--dir d] | list | serve [dir] [--open] | library
 wf watch [--once] | inbox | reply <id> "<text>" [--resolve] | lint | snapshot [label]
+wf export [--screenshots] [--allow-open]
 wf users | status | docs [style|components|patterns|personas]
 wf version | changelog [--all] | update [--check] | telemetry [on|off]
 ```

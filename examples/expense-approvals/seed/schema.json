@@ -1,0 +1,47 @@
+{
+  "collections": {
+    "expenses": {
+      "description": "One expense, submitted on its own (no reports in v1).",
+      "fields": {
+        "id": "id",
+        "merchant": "string",
+        "category": ["Travel", "Lodging", "Meals", "Software", "Office"],
+        "amount": "number",
+        "date": "date",
+        "status": ["draft", "pending", "approved", "rejected"],
+        "by": "string",
+        "byId": "ref:team",
+        "receipt": "boolean",
+        "reason": { "type": "string", "optional": true, "description": "Why it was rejected (R-4)" },
+        "note": "string?",
+        "createdAt": "datetime?"
+      }
+    },
+    "team": {
+      "fields": {
+        "id": "id",
+        "name": "string",
+        "role": ["Submitter", "Approver", "Admin", "Owner", "Viewer"],
+        "email": "email"
+      }
+    }
+  },
+  "values": {
+    "settings": {
+      "fields": {
+        "plan": ["free", "pro", "enterprise", "trial_expired"],
+        "policyLimit": { "type": "number", "description": "Lodging above this is flagged (R-1)" },
+        "receiptLimit": { "type": "number", "description": "Above this a missing receipt is flagged (R-2)" },
+        "currency": "string",
+        "company": "string",
+        "integrations": "string[]?",
+        "trialEnded": "date?"
+      }
+    }
+  },
+  "user": {
+    "plan": ["free", "pro", "enterprise", "trial_expired"],
+    "permissions": { "type": "array", "items": ["submit", "approve", "admin", "view"] },
+    "memberId": { "type": "ref", "to": "team", "optional": true, "description": "The signed-in user's row in team" }
+  }
+}

@@ -39,13 +39,13 @@
     </wf-page>
     <wf-modal id="reject" title="Reject this expense?">
       <p>The submitter gets an email with your reason and can fix and resubmit.</p>
-      <wf-field label="Reason" id="reason-field"><textarea id="reason" placeholder="e.g. Please attach the itemised receipt."></textarea></wf-field>
+      <wf-field label="Reason" id="reason-field" required data-rule="R-4"><textarea id="reason" placeholder="e.g. Please attach the itemised receipt."></textarea></wf-field>
       <footer><button data-close>Cancel</button><button data-variant="primary" id="confirm-reject">Reject expense</button></footer>
     </wf-modal>
   </main>
 </wf-app>
 <script type="module">
-import { wf, can, mine, guard, statusBadge, readOnly } from './app.js';
+import { wf, can, mine, guard, statusBadge, readOnly, overPolicy, needsReceipt, policyLimit, receiptLimit, money } from './app.js';
 const id = wf.params.id;
 const paint = () => {
   const e = wf.store.get('expenses', id);
@@ -61,13 +61,14 @@ const paint = () => {
     ${own && e.status === 'draft' ? wf.html`<button id="del" data-variant="danger">Delete draft</button><button id="send" data-variant="primary">Submit for approval</button>` : ''}
     ${own && e.status === 'rejected' ? wf.html`<button id="send" data-variant="primary">Fix &amp; resubmit</button>` : ''}
     ${approvable ? wf.html`<button data-open="reject">Reject</button><button id="approve" data-variant="primary">Approve</button>` : ''}
-    ${!own && e.status === 'pending' && !can('approve') ? wf.html`<button disabled data-tip="Only managers can approve">Approve</button>` : ''}`);
+    ${own && e.status === 'pending' && can('approve') ? wf.html`<button disabled data-rule="R-3" data-tip="You can’t approve your own expense. Another approver will.">Approve</button>` : ''}
+    ${!own && e.status === 'pending' && !can('approve') ? wf.html`<button disabled data-tip="Only approvers can approve">Approve</button>` : ''}`);
   ['send', 'del'].forEach((b) => guard(document.getElementById(b), 'submit', ''));
   guard(document.getElementById('approve'), 'approve', '');
   document.getElementById('alerts').innerHTML = String(wf.html`
     ${e.status === 'rejected' ? wf.html`<wf-alert variant="problem" title="Rejected">${e.reason}</wf-alert>` : ''}
-    ${e.overPolicy ? wf.html`<wf-alert variant="warning" title="Over policy">Lodging is limited to €150 a night. The approver will see this flag.</wf-alert>` : ''}
-    ${!e.receipt && e.status !== 'approved' ? wf.html`<wf-alert variant="warning" title="No receipt">Expenses over €25 need a receipt before they can be approved.</wf-alert>` : ''}`);
+    ${overPolicy(e) ? wf.html`<wf-alert variant="warning" title="Over policy" data-rule="R-1">Lodging over ${money(policyLimit())} is flagged for the approver. It can still be approved.</wf-alert>` : ''}
+    ${needsReceipt(e) && e.status !== 'approved' ? wf.html`<wf-alert variant="warning" title="No receipt" data-rule="R-2">Expenses over ${money(receiptLimit())} should have a receipt. The approver sees this flag.</wf-alert>` : ''}`);
   document.getElementById('facts').innerHTML = String(wf.html`
     <dt>Status</dt><dd>${statusBadge(e.status)}</dd><dt>Amount</dt><dd><b>${wf.format.money(e.amount)}</b></dd><dt>Merchant</dt><dd>${e.merchant}</dd>
     <dt>Category</dt><dd>${e.category}</dd><dt>Date</dt><dd>${wf.format.date(e.date)}</dd><dt>Submitted by</dt><dd>${e.by}</dd>
@@ -85,7 +86,7 @@ const paint = () => {
 };
 paint();
 wf.store.subscribe(paint);
-wf.on('click', '#send', () => { wf.store.update('expenses', id, { status: 'pending', reason: undefined }); wf.toast('Submitted to your manager'); });
+wf.on('click', '#send', () => { wf.store.update('expenses', id, { status: 'pending', reason: undefined }); wf.toast('Submitted for approval'); });
 wf.on('click', '#approve', () => { wf.store.update('expenses', id, { status: 'approved' }); wf.toast('Expense approved', { action: 'Undo', onAction: () => wf.store.update('expenses', id, { status: 'pending' }) }); });
 wf.on('click', '#del', async () => { if (await wf.confirm({ title: 'Delete this draft?', text: 'This can’t be undone.', confirm: 'Delete', danger: true })) { wf.store.remove('expenses', id); wf.go('/expenses.html'); } });
 document.getElementById('confirm-reject').onclick = () => {

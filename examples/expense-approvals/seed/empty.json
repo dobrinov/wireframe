@@ -12,6 +12,7 @@
     "settings": {
       "plan": "free",
       "policyLimit": 150,
+      "receiptLimit": 25,
       "currency": "EUR",
       "company": "Ledgerline Ltd"
     }

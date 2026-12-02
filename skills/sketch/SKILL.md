@@ -64,14 +64,15 @@ You keep running the old version until the restart, so don't start building with
 1. **Understand the brief.** If it is really ambiguous (you can't tell who uses it or what the main job is), ask **one** round of at most 3 short questions. Otherwise decide, and list your assumptions in WIREFRAME.md and in your reply.
 2. **Read the references before writing any screen**, once per session: `KIT/skills/sketch/reference/STYLE.md`, `COMPONENTS.md`, `PATTERNS.md`, `PERSONAS.md`.
 3. **Create:** `wf new "<short name>" --json`, or with `--dir <folder>` when 3b chose one. Work inside the folder it prints (by default `~/Wireframes/<slug>`).
-4. **Plan in WIREFRAME.md:** brief, assumptions, 4–8 screens for v1 (one HTML file each), the data model (collections and fields), seeded users and why each exists, and open questions. Keep v1 small and end to end. One flow that works beats ten dead screens.
-5. **Seed users and data** per PERSONAS.md. If roles act on the same records (approvals, hand-offs), use a shared world. If the brief is a new app embedded in an existing one, follow “Embedded apps” in PATTERNS.md. `seed/users.json` plus one `seed/<id>.json` per user (and `seed/shared.json` for data everyone sees). Make the data realistic, internally consistent, and specific to the domain. Each user's `stats` must match their seed.
+4. **Plan in WIREFRAME.md:** brief, assumptions, 4–8 screens for v1 (one HTML file each), the main flows (F-1…), the rules they depend on (R-1…), the Permissions table, the data model, seeded users and why each exists, and open questions (Q-1…). Follow "Spec register" in PATTERNS.md. Keep v1 small and end to end. One flow that works beats ten dead screens.
+5. **Seed users and data** per PERSONAS.md. Declare the data model in `seed/schema.json` first ("Data model" in PATTERNS.md), and put every threshold or limit a rule uses into seed settings. If roles act on the same records (approvals, hand-offs), use a shared world. If the brief is a new app embedded in an existing one, follow “Embedded apps” in PATTERNS.md. `seed/users.json` plus one `seed/<id>.json` per user (and `seed/shared.json` for data everyone sees). Make the data realistic, internally consistent, and specific to the domain. Each user's `stats` must match their seed.
 6. **Build screens** in `screens/`, following PATTERNS.md:
    - Every screen links `/_wf/wf.css` and `/_wf/wf.js`, uses `<body class="wf">` and the same shell (`wf-app` + `wf-sidebar` or `wf-topbar`), and every nav link goes somewhere real.
    - Read and write data only through `wf.store`, so create, edit, delete, filter and empty states really work for each seeded user.
    - Branch on `wf.user` (role, plan, flags) for permissions and entitlements: hide or disable controls, and give disabled ones a `data-tip` explaining why.
+   - Put each rule's element under `data-rule="R-n"`: the flag, the disabled button, the required field, the banner.
    - Use only library components and tokens. If something is missing, build it per STYLE.md's recipe in `screens/components.js` or `screens/app.css`, and note it in WIREFRAME.md.
-7. **Check:** `wf lint` and fix everything it reports.
+7. **Check:** `wf lint` and fix everything it reports. It checks the style rules, the spec register against the screens and users, and every seed file against `seed/schema.json`. Fix warnings too, or say why one stays.
 8. **Run it:**
    - Start `wf serve --open` with your shell tool's **background** mode. Don't wait on it; it runs until stopped. If it says "Already running", reuse that URL.
    - Then start **listening** (section 5).
@@ -108,7 +109,8 @@ The brief is a change to an app whose code is here. The code is the source of tr
 2. Before a big change, run `wf snapshot "<what>"`.
 3. Make the change across every affected screen, the seed data and the users. Keep it LoFi and on-library. The open browser reloads by itself.
 4. **Revise users** whenever a change adds a new state, role, plan, limit or permission (section 6).
-5. Run `wf lint`, add a line to the changelog in WIREFRAME.md, and reply in one or two plain sentences about what changed and which user shows it best.
+5. Update WIREFRAME.md wherever the change reaches: Screens, Rules (and their `data-rule` marks), Flows, Permissions, Data model and `seed/schema.json`, Decisions, and a Changelog line. A rule's id never changes; if a rule goes away, delete it rather than reuse its id.
+6. Run `wf lint`, and reply in one or two plain sentences about what changed and which user shows it best.
 
 ## 5. Listen for comments (keep this running)
 
@@ -119,7 +121,8 @@ When it finishes, its output lists one or more comments. For each one:
 - **Image** lines are screenshots or references the person pasted into the comment or a reply. Read each one (it is a local file) before changing anything.
 - While you work, show progress in the browser with `wf progress <id> "<what you are doing now>"` (for example "Reading the requests screen", "Adding a sticky filter"). The person sees these steps live on the comment. One line per meaningful step; skip it for trivial changes.
 - If it is clear, make the change, then `wf reply <id> "<one-line summary of what changed>" --resolve`.
-- If it is unclear or needs a decision, `wf reply <id> "<your question>"` (no `--resolve`) and also ask in the terminal.
+- If it is unclear or needs a decision, `wf reply <id> "<your question>"` (no `--resolve`), add it to Open questions as the next Q-n, and also ask in the terminal. Never resolve a comment by guessing what the person wanted.
+- After each batch, keep WIREFRAME.md true to the screens, as in Iterate step 5. When a comment settles something, add a Decision that cites it (`- **D-3** Approvers can't edit amounts (comment #12)`), and move any answered question there. Run `wf lint`.
 
 Then start `wf watch --once` in the background again. To see everything waiting at any time, run `wf inbox`.
 
@@ -136,20 +139,26 @@ The cast of seeded users is part of the design and must evolve with it. Follow P
 ## 7. Hand over (spec and HiFi)
 
 The agreed wireframe is the input for the next step; the person decides the format.
-1. Ask, in one question, how they want the spec unless they already said or the project shows it:
+1. **Export first.** Run `wf lint`, then `wf export`. It renders every screen as every seeded user and writes `export/INVENTORY.md` (and `inventory.json`): what each user sees, the actions they can and can't take (with the reason), the fields, the dialogs, the rules each screen marks, where each screen leads, plus the register, the data model and the comment threads. It ends with the **open items**: open questions, unresolved comments, lint errors, rules no user sees, text placeholders and script errors.
+   - If it lists open items, show them to the person in plain words and ask: settle them now, or hand over with them listed as open? Only on the second answer run `wf export --allow-open`.
+   - It needs Chrome. If none is found, say so and offer to install it; don't write the spec from the screens' code instead.
+2. Ask, in one question, how they want the spec unless they already said or the project shows it:
    - a plain Markdown document (default if they don't care);
    - a spec tool they use, such as Spec Kit, OpenSpec or a team template. Look for its traces first (for example a `.specify/` or `openspec/` folder, a template file, or a project CLAUDE.md that names one) and follow that tool's own commands and structure; don't recreate it by hand.
    If WIREFRAME.md has a Host app section, look for those traces at the repository root, not only in the prototype folder, and save the spec where that tool or the repository keeps specs.
-2. Sources, in this order: WIREFRAME.md (brief, assumptions, decisions, data model, users, open questions, changelog), the screens and their behaviour, the seed data (realistic examples and edge cases), and resolved comment threads (decisions and their reasons).
-3. Cover what the wireframe proves: user roles and permissions, flows step by step, states (empty, error, loading, limits), the data model, validation rules and the open questions still to settle. Link each requirement to the screen that shows it. For an existing project, also name the code each requirement touches (from Host app) and split the data model into existing and new.
-4. Don't invent visual design. If they want HiFi screens, the agreed wireframe and its users are the brief.
-5. Save the spec where they ask; if they don't say, where the repository keeps specs, else `spec/` inside the prototype folder. Note it in the WIREFRAME.md changelog.
+3. **Write from the inventory, not from the code.** `export/INVENTORY.md` is the source; WIREFRAME.md adds the brief and assumptions. Read the screens' code only to explain something the inventory shows, never to add behaviour it doesn't.
+4. **Keep the ids.** Each rule becomes a requirement that keeps its id (R-1), each flow a scenario (F-1), each decision a recorded decision (D-1), each open question an open item (Q-1). In a spec tool, use its own shapes (for example OpenSpec requirements with scenarios, or Spec Kit's functional requirements and user stories), with the id in the title or text.
+5. Cover what the wireframe proves: roles and the permissions table, flows step by step, states per user (empty, error, limits, read-only), the data model from `seed/schema.json` (for an existing project, split into existing and new and name the code each requirement touches, from Host app), and validation. Cite the screen and user that show each requirement ("expense.html as approver").
+6. **Don't add what the wireframe doesn't show.** If the spec needs something the inventory doesn't cover, list it as an open question in the spec instead of deciding it.
+7. Put the inventory version at the top of the spec ("From wireframe export `e0a5a6d028ae`"), so anyone can tell which wireframe it describes. Don't invent visual design. If they want HiFi screens, the agreed wireframe, its users and the export's screenshots (`wf export --screenshots`) are the brief.
+8. Save the spec where they ask; if they don't say, where the repository keeps specs, else `spec/` inside the prototype folder. Note it in the WIREFRAME.md changelog.
 
 ## Rules
 
 - **LoFi, always.** Greyscale, wf components and tokens, real copy where known, `wf-text-ph` / `wf-image` where not. No colours, images, gradients, blurred shadows, emoji or icon fonts. `wf lint` enforces most of this.
 - **No build tools or frameworks.** Use plain HTML and small inline `<script type="module">` blocks. Do not add npm packages or CDNs.
 - **Working, not pictures.** Buttons do something, forms save to the store, and lists react. Use `wf.toast` and modals for outcomes.
+- **One source per fact.** Rules live in WIREFRAME.md with an id, numbers in seed settings, fields in `seed/schema.json`. Screens and copy follow them; when they disagree, the wireframe is wrong.
 - **Never edit** `.wireframe/comments.json` or files in `KIT`. Use `wf reply`.
 - **Never change the host app's code** in an existing project. Everything you write stays inside the prototype folder (and the spec, at hand-over).
 - **Plain language** with the person. Name screens and users, not files and selectors, unless they ask.

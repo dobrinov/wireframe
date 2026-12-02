@@ -37,27 +37,27 @@
     </wf-page>
     <wf-modal id="reject" title="Reject selected expenses?">
       <p>Everyone affected gets an email with your reason.</p>
-      <wf-field label="Reason" id="reason-field"><textarea id="reason" placeholder="e.g. Please attach itemised receipts."></textarea></wf-field>
+      <wf-field label="Reason" id="reason-field" required data-rule="R-4"><textarea id="reason" placeholder="e.g. Please attach itemised receipts."></textarea></wf-field>
       <footer><button data-close>Cancel</button><button data-variant="primary" id="confirm-reject">Reject</button></footer>
     </wf-modal>
   </main>
 </wf-app>
 <script type="module">
-import { wf, can, toApprove, guard } from './app.js';
+import { wf, can, toApprove, guard, overPolicy, needsReceipt } from './app.js';
 document.getElementById('no-access').hidden = can('approve');
 document.getElementById('queue').hidden = !can('approve');
 const ui = { tab: 'Waiting' };
-const rows = () => toApprove().filter((e) => ui.tab === 'Waiting' || (ui.tab === 'Over policy' ? e.overPolicy : !e.receipt)).sort((a, b) => a.date.localeCompare(b.date));
+const rows = () => toApprove().filter((e) => ui.tab === 'Waiting' || (ui.tab === 'Over policy' ? overPolicy(e) : needsReceipt(e))).sort((a, b) => a.date.localeCompare(b.date));
 const tabs = document.getElementById('tabs');
 const render = wf.mount('#rows', () => wf.html`${rows().map((e) => wf.html`
   <tr data-id="${e.id}" data-href="/expense.html?id=${e.id}">
     <td><wf-row gap="2" nowrap><wf-avatar name="${e.by}" size="26"></wf-avatar>${e.by}</wf-row></td>
     <td>${e.merchant}<br><small>${e.category}</small></td><td data-sort="${e.date}">${wf.format.shortDate(e.date)}</td>
-    <td>${e.overPolicy ? wf.html`<wf-badge status="problem">Over €150/night</wf-badge>` : !e.receipt ? wf.html`<wf-badge status="problem">No receipt</wf-badge>` : wf.html`<wf-badge>OK</wf-badge>`}</td>
+    <td>${overPolicy(e) ? wf.html`<wf-badge status="problem" data-rule="R-1">Over policy</wf-badge>` : needsReceipt(e) ? wf.html`<wf-badge status="problem" data-rule="R-2">No receipt</wf-badge>` : wf.html`<wf-badge>OK</wf-badge>`}</td>
     <td class="wf-num" data-sort="${e.amount}">${wf.format.money(e.amount)}</td>
     <td><wf-row gap="1" nowrap><button data-size="sm" data-approve="${e.id}">Approve</button></wf-row></td>
   </tr>`)}`);
-const counts = () => { const all = toApprove(); tabs.setAttribute('counts', [all.length, all.filter((e) => e.overPolicy).length, all.filter((e) => !e.receipt).length].join(',')); };
+const counts = () => { const all = toApprove(); tabs.setAttribute('counts', [all.length, all.filter(overPolicy).length, all.filter(needsReceipt).length].join(',')); };
 counts();
 wf.store.subscribe(counts);
 tabs.addEventListener('change', (e) => { ui.tab = e.detail.value; render(); });
