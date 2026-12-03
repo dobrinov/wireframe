@@ -25,11 +25,11 @@ lib = lib.replace('</title>', `</title>
 <meta property="og:title" content="Component library · Wireframe">
 <meta property="og:description" content="Every wf component: greyscale, keyboard-usable LoFi building blocks with live examples and copy-ready snippets.">
 <meta property="og:url" content="${SITE}library/">
-<meta property="og:image" content="${SITE}og.png">
+<meta property="og:image" content="https://dobrinov.github.io/tools/wireframe/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}og.png">
+<meta name="twitter:image" content="https://dobrinov.github.io/tools/wireframe/og.png">
 <link rel="canonical" href="${SITE}library/">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">`);
 // Analytics for the hosted page only (the wf server serves library.html without it).
