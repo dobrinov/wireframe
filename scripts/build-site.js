@@ -32,7 +32,15 @@ lib = lib.replace('</title>', `</title>
 <meta name="twitter:image" content="${SITE}og.png">
 <link rel="canonical" href="${SITE}library/">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">`);
-if (!lib.includes('window.wfStatic') || !lib.includes('og:image')) throw new Error('library.html changed shape; update scripts/build-site.js');
+// Analytics for the hosted page only (the wf server serves library.html without it).
+lib = lib.replace('</head>', `<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>`);
+if (!lib.includes('window.wfStatic') || !lib.includes('og:image') || !lib.includes('pa-Il5YZ')) throw new Error('library.html changed shape; update scripts/build-site.js');
 fs.mkdirSync(path.join(out, 'library'), { recursive: true });
 fs.writeFileSync(path.join(out, 'library', 'index.html'), lib);
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
