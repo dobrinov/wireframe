@@ -31,7 +31,7 @@ lib = lib.replace('</title>', `</title>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dobrinov.github.io/tools/wireframe/og.png">
 <link rel="canonical" href="${SITE}library/">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">`);
+<link rel="apple-touch-icon" href="https://dobrinov.github.io/tools/wireframe/apple-touch-icon.png">`);
 // Analytics for the hosted page only (the wf server serves library.html without it).
 lib = lib.replace('</head>', `<!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.aparatnata.com/js/pa-Il5YZKAVtvjfIissqaYtJ.js"></script>
