@@ -4,6 +4,11 @@ What changed in each version of Wireframe. Prototypes show the entries newer tha
 
 To release: add a `## <version> · <date>` section at the top, set the same version in `package.json` and `.claude-plugin/plugin.json` (the tests check they match), and push to `main`. Claude Code only offers an update when the version number changes. Keep each line short and written for the people using the prototypes.
 
+## 0.5.8 · 2026-12-03
+
+- **B switches back to Browse.** Every toolbar button now shows its shortcut on hover: U for the user switcher, B for Browse, C for Comment, T for Threads and H to minimise or show the toolbar.
+- The minimise (×) button's tooltip shows again, and tooltips hide while their popover is open.
+
 ## 0.5.7 · 2026-12-03
 
 - **One thing selected at a time.** Opening Threads leaves comment mode, starting a comment closes Threads, and Browse stops looking selected while a toolbar popover is open.
